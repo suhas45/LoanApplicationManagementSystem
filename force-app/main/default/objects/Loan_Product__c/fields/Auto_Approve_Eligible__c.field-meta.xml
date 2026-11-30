@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Auto_Approve_Eligible__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>True for PL only. The auto-approve rule reads this instead of a hardcoded product code (BR-27).</description>
+    <label>Auto Approve Eligible</label>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan_Product__c</fullName>
+    <description>The product this checklist row belongs to. Deleting the product deletes its rows.</description>
+    <label>Loan Product</label>
+    <referenceTo>Loan_Product__c</referenceTo>
+    <relationshipLabel>Document Checklist</relationshipLabel>
+    <relationshipName>Product_Documents</relationshipName>
+    <relationshipOrder>0</relationshipOrder>
+    <reparentableMasterDetail>false</reparentableMasterDetail>
+    <trackTrending>false</trackTrending>
+    <type>MasterDetail</type>
+    <writeRequiresMasterRead>false</writeRequiresMasterRead>
+</CustomField>

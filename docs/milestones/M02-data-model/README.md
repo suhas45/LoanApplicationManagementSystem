@@ -13,7 +13,7 @@
 Tick items here; the linked file says what to build.
 
 - [x] [LAMS-094](094-account-record-types-individual-and-business-borrower.md) · Account record types Individual Borrower and Business Borrower (no Person Accounts) · `S` — done 2026-11-30
-- [ ] [LAMS-007](007-loan-product-c-product-document-c.md) · Loan_Product__c + Product_Document__c · `M`
+- [x] [LAMS-007](007-loan-product-c-product-document-c.md) · Loan_Product__c + Product_Document__c · `M` — done 2026-11-30
 - [ ] [LAMS-008](008-contact-custom-fields-pan-duplicate-rule.md) · Contact custom fields + PAN Duplicate Rule · `S`
 - [ ] [LAMS-009](009-loan-application-c-fields-4-record-types.md) · Loan_Application__c fields, 4 record types, picklists · `L`
 - [ ] [LAMS-010](010-application-document-c-roll-ups-docs-complete-c.md) · Application_Document__c, roll-ups, Docs_Complete__c · `M`
@@ -38,4 +38,5 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 
 - **18 sample roles already exist** (CEO, CFO, sales and support teams; Developer Edition sample data), found in the LAMS-094 pre-checks. They don't affect Contact sharing (Controlled by Parent ignores a role's Contact access). LAMS-022 should delete or replace them when it builds the LAMS role hierarchy.
 - **`Admin.profile-meta.xml` in source is partial** (LAMS-094): it holds only the Account record type visibilities and layout assignments. A profile deploy changes only the elements in the file. Never replace it with a full profile retrieve, which would pull in thousands of lines. LAMS-023 adds its profiles the same way.
-- **Two user-made records in the org:** Account *Conscendo* and Case *interview* (not sample data, left alone). The Account has no record type (Master). Delete them before the seed data in LAMS-016 if they're no longer needed.
+- ~~Two user-made records in the org: Account *Conscendo* and Case *interview*~~ deleted on request, 2026-11-30. The org now has no Accounts or Cases.
+- **Admin access to LAMS objects lives in the partial `Admin.profile-meta.xml`** (from LAMS-007). Fields deployed through the Metadata API get no FLS, so each new object item adds its optional fields there until the M04 permission sets exist (LAMS-024).

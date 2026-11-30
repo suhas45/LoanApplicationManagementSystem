@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<GlobalValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customValue>
+        <fullName>PAN Card</fullName>
+        <default>false</default>
+        <label>PAN Card</label>
+    </customValue>
+    <customValue>
+        <fullName>Address Proof</fullName>
+        <default>false</default>
+        <label>Address Proof</label>
+    </customValue>
+    <customValue>
+        <fullName>Salary Slips</fullName>
+        <default>false</default>
+        <label>Salary Slips</label>
+    </customValue>
+    <customValue>
+        <fullName>Bank Statement</fullName>
+        <default>false</default>
+        <label>Bank Statement</label>
+    </customValue>
+    <customValue>
+        <fullName>ITR</fullName>
+        <default>false</default>
+        <label>ITR</label>
+    </customValue>
+    <customValue>
+        <fullName>GST Certificate</fullName>
+        <default>false</default>
+        <label>GST Certificate</label>
+    </customValue>
+    <customValue>
+        <fullName>Property Papers</fullName>
+        <default>false</default>
+        <label>Property Papers</label>
+    </customValue>
+    <customValue>
+        <fullName>Vehicle Quotation</fullName>
+        <default>false</default>
+        <label>Vehicle Quotation</label>
+    </customValue>
+    <description>Document types for product checklists and application documents (LAMS-007, LAMS-010)</description>
+    <masterLabel>LAMS Document Type</masterLabel>
+    <sorted>false</sorted>
+</GlobalValueSet>
