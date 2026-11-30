@@ -12,7 +12,7 @@
 
 Tick items here; the linked file says what to build.
 
-- [ ] [LAMS-094](094-account-record-types-individual-and-business-borrower.md) · Account record types Individual Borrower and Business Borrower (no Person Accounts) · `S`
+- [x] [LAMS-094](094-account-record-types-individual-and-business-borrower.md) · Account record types Individual Borrower and Business Borrower (no Person Accounts) · `S` — done 2026-11-30
 - [ ] [LAMS-007](007-loan-product-c-product-document-c.md) · Loan_Product__c + Product_Document__c · `M`
 - [ ] [LAMS-008](008-contact-custom-fields-pan-duplicate-rule.md) · Contact custom fields + PAN Duplicate Rule · `S`
 - [ ] [LAMS-009](009-loan-application-c-fields-4-record-types.md) · Loan_Application__c fields, 4 record types, picklists · `L`
@@ -35,3 +35,7 @@ Tick items here; the linked file says what to build.
 ## Parking lot
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
+
+- **18 sample roles already exist** (CEO, CFO, sales and support teams; Developer Edition sample data), found in the LAMS-094 pre-checks. They don't affect Contact sharing (Controlled by Parent ignores a role's Contact access). LAMS-022 should delete or replace them when it builds the LAMS role hierarchy.
+- **`Admin.profile-meta.xml` in source is partial** (LAMS-094): it holds only the Account record type visibilities and layout assignments. A profile deploy changes only the elements in the file. Never replace it with a full profile retrieve, which would pull in thousands of lines. LAMS-023 adds its profiles the same way.
+- **Two user-made records in the org:** Account *Conscendo* and Case *interview* (not sample data, left alone). The Account has no record type (Master). Delete them before the seed data in LAMS-016 if they're no longer needed.

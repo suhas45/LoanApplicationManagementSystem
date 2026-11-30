@@ -20,7 +20,7 @@ Facts about the development org. First checked on 2026-11-21; completed for LAMS
 | Org default time zone / locale | Asia/Kolkata, en_IN, INR (changed by hand in LAMS-005, checked 2026-11-27). Was America/Los_Angeles, en_US |
 | Developer user time zone / locale | Asia/Kolkata, en_IN |
 | Business hours | `Default` (24 h, America/Los_Angeles, org default) and **`LAMS IST`** (Asia/Kolkata, Mon–Sat 09:30–18:00, Sunday closed, not default), in source since LAMS-005 |
-| Person Accounts | Not enabled, and will not be (BRD Appendix D1) |
+| Person Accounts | Not enabled, and will not be (BRD Appendix D1). Borrowers are Accounts with record type `Individual_Borrower` or `Business_Borrower` (LAMS-094) |
 
 Other orgs authorised on this machine (inkarp-DEV, inkarp-SIT, inkarp-UAT) are client sandboxes. **Never** pass `--target-org` with one of them from this project.
 
@@ -92,6 +92,8 @@ Clicks that cannot be deployed from source. Repeat them in any new org, after de
 | 2 | LAMS-005 | Setup → Users → your user | Locale English (India), Time Zone Asia/Kolkata (already set in `Lams`) |
 | 3 | LAMS-005 | Setup → Translation Language Settings → Add | Language **Hindi**, Active checked, Translators: your admin user. Needs `Language.settings` deployed first (end-user and platform languages on) |
 
+| 4 | LAMS-094 | Setup → Account Settings | **Person Accounts stay off.** Never click *Enable Person Accounts*: it can't be undone (BRD Appendix D1). Borrowers are Accounts with record type Individual Borrower or Business Borrower plus a Contact |
+
 Deployed from source instead of clicked (LAMS-005): Digital Experiences on (`Communities.settings`), end-user and platform-only languages on (`Language.settings`), Business Hours `LAMS IST` (`BusinessHours.settings`).
 
 ## 6. Mock endpoints
@@ -111,3 +113,5 @@ Public Beeceptor mocks for the five outbound integrations (LAMS-006). Rules, tri
 Every rule has its own body regex, so the rule order doesn't matter (Beeceptor inserts new rules at the top). Created under the developer's Beeceptor account, 2026-11-27 – 2026-11-30.
 
 **Check:** `powershell -ExecutionPolicy Bypass -File scripts/mocks/test-mocks.ps1` sends 13 requests; all 13 passed on 2026-11-30. Add `-Only Credit_Bureau` (etc.) to test one endpoint.
+
+Deployed from source in LAMS-094: Account record types `Individual_Borrower` and `Business_Borrower` with their layouts, System Administrator defaulting to Individual Borrower (partial `Admin.profile`), and Contact sharing Controlled by Parent (internal and external; it already was in this org).
