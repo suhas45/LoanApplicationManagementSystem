@@ -925,9 +925,9 @@ Consequences: the admin bypasses sharing and field-level security, so security a
 | Item | Choice |
 | --- | --- |
 | Project | `sf project generate`; metadata in force-app/main/default |
-| Repository | GitHub; one branch per build step (§20), merged by pull request |
+| Repository | GitHub; each work item is committed and pushed straight to `main` (no branches or pull requests, D11) |
 | Deploy | `sf project deploy start`; a manifest per build step |
-| CI | GitHub Action on each pull request: validate-only deploy and run local tests (`sf project deploy validate --test-level RunLocalTests`) |
+| CI | ~~GitHub Action on each pull request~~ dropped (D11). Each work item is deployed and its local tests run from the CLI instead (`sf project deploy start --test-level RunLocalTests`) |
 | Seed data | `sf data import tree` plans for products, checklists and demo borrowers |
 | Settings data | Custom setting values are data, not metadata, so they do not deploy. A post-deploy anonymous Apex script sets the org defaults in §12 |
 | Not in source | Data Cloud setup, some Agentforce and Experience Cloud settings; document these as manual steps in the README |
@@ -937,7 +937,7 @@ Consequences: the admin bypasses sharing and field-level security, so security a
 
 Thirteen steps, each ending with a check before the next starts. Write each class's tests in the same step as the class, not at the end.
 
-1. **Org and repo:** §19 checklist, DX project, CI. *Done when:* an empty validate-only deploy passes in CI.
+1. **Org and repo:** §19 checklist, DX project, public mock endpoints (§16). *Done when:* code is pushed to `main` and a dry-run deploy of `force-app` passes (CI dropped, D11).
 2. **Data model:** objects, fields, record types, layouts, Lightning pages, app, tabs; seed products and checklists. *Done when:* 4 products and their checklists load from the seed plan.
 3. **Configuration:** LAMS\_Settings\_\_c, Integration\_Setting\_\_mdt, custom labels, FeatureToggle, lamsSettings LWC. *Done when:* the post-deploy script sets defaults and the Credit Head can flip a toggle.
 4. **Security:** profiles, roles, permission sets and groups, custom permissions, OWD, sharing rules, Duplicate Rule. *Done when:* AC-14 passes as a test user. (The portal sharing set and AC-13 move to step 10, because they need the site.)
@@ -1135,4 +1135,6 @@ Writing the 93 work items exposed gaps in v2. Items marked *inline* were also fi
 | D8 | Lead tracking fields: Borrower_Type__c, Source_Lead_Id__c (unique, on the application, makes conversion idempotent), Web_Product_Code__c (Web-to-Lead), formulas for overdue first contact, conversion count and hours to first contact. First contact is stamped on the first status after New | Needed to meet BR-84, BR-87 and BR-89 | §10.12, LAMS-095 – LAMS-100 |
 | D9 | Duplicate leads are resolved by marking the lead Unqualified – Duplicate or converting it into the existing borrower (no separate reason field) | BR-86 asked for a reason on save, which duplicate rules cannot capture | BR-86, LAMS-096 |
 | D10 | Application_Submitted stamps Campaign__c for borrowers in an active campaign who apply without a lead | AC-18 needs campaign credit for applications that did not come from a lead | LAMS-099 |
+| D11 | No CI, branches or pull requests. Each work item is committed and pushed to `main`; it is verified by deploying and running tests from the CLI. LAMS-091 – LAMS-093 skip their CI steps | A learning project; CI setup added overhead without changing what the app does. The finished workflow is kept in `docs/milestones/M01-org-and-repo/ci-validate.yml` (LAMS-004, Nov 24, 2026) | §19, §20, LAMS-004 |
+| D12 | Mocks on Beeceptor's free plan (3 rules and 50 requests per day per endpoint); every rule matches on its own body regex. No slow-bureau mock: AC-04 is shown another way (a callout timeout in an Apex test or a Postman mock with a delay) | No rule slot left on the bureau endpoint (LAMS-006, Nov 30, 2026) | §16, AC-04, `mocks/README.md` |
 | D5 | Org facts: Developer Edition, API 68.0, Agentforce, Data Cloud starter and Messaging licences, 5 MB data, 20 MB files, 15 single emails a day; email deliverability stays "System email only" until notifications are tested | Recorded in LAMS-002 | §8 C1 |

@@ -19,11 +19,11 @@ Tick items here; the linked file says what to build.
 
 ## Milestone exit checklist
 
-- [ ] All work items above ticked
-- [ ] Exit criteria demoed: code is pushed to `main` on GitHub.
-- [ ] Deploys cleanly from source to the org
-- [ ] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
-- [ ] BRD updated if the design changed
+- [x] All work items above ticked
+- [x] Exit criteria demoed: code is pushed to `main` on GitHub.
+- [x] Deploys cleanly from source to the org
+- [x] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
+- [x] BRD updated if the design changed
 
 ## Parking lot
 
@@ -34,4 +34,4 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **CDC limited to 5 selected entities** (LAMS-002). LAMS-014 must stay at or under 5.
 - **No CI (LAMS-004 dropped).** Later items that mention CI treat those steps as skipped: LAMS-091 (CI coverage gate, "CI green"), LAMS-092 (CI badge, CI secret row), LAMS-093 (CI badge, CI secret safety, branch protection). "Passes in CI" in any item means "deploys and tests pass from the CLI".
 - **No slow-bureau mock** (LAMS-006). Beeceptor free allows 3 rules per endpoint, and the Bureau needs all 3 for 503, 685 and success. AC-04 (slow bureau) needs another way, e.g. a short callout timeout in a test or a Postman mock with a delay.
-- Stray empty file `0` in the repo root (committed in 25f6f01, probably a shell redirect typo). Delete it in a `chore` commit.
+- ~~Stray empty file `0` in the repo root~~ deleted when M01 was closed (2026-11-30).
