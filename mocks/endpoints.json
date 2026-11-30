@@ -1,0 +1,7 @@
+{
+  "Credit_Bureau": "https://lams-bureau.free.beeceptor.com",
+  "KYC_Service": "https://lams-kyc.free.beeceptor.com",
+  "Payout_Service": "https://lams-payout.free.beeceptor.com",
+  "SMS_Gateway": "https://lams-sms.free.beeceptor.com",
+  "Core_Banking": "https://lams-corebank.free.beeceptor.com"
+}

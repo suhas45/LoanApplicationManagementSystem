@@ -1,0 +1,8 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:kyc="http://lams.example.com/kyc">
+  <soapenv:Body>
+    <kyc:verifyKycResponse>
+      <kyc:status>Verified</kyc:status>
+      <kyc:referenceId>KYC-1001</kyc:referenceId>
+    </kyc:verifyKycResponse>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -1,0 +1,10 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:kyc="http://lams.example.com/kyc">
+  <soapenv:Body>
+    <kyc:verifyKycRequest>
+      <kyc:pan>AAAPS1001A</kyc:pan>
+      <kyc:fullName>Priya Sharma</kyc:fullName>
+      <kyc:dateOfBirth>1990-04-12</kyc:dateOfBirth>
+      <kyc:correlationId>demo-0001</kyc:correlationId>
+    </kyc:verifyKycRequest>
+  </soapenv:Body>
+</soapenv:Envelope>

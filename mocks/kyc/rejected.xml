@@ -1,0 +1,9 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:kyc="http://lams.example.com/kyc">
+  <soapenv:Body>
+    <kyc:verifyKycResponse>
+      <kyc:status>Rejected</kyc:status>
+      <kyc:referenceId>KYC-1007</kyc:referenceId>
+      <kyc:reason>NAME_MISMATCH</kyc:reason>
+    </kyc:verifyKycResponse>
+  </soapenv:Body>
+</soapenv:Envelope>

@@ -93,3 +93,21 @@ Clicks that cannot be deployed from source. Repeat them in any new org, after de
 | 3 | LAMS-005 | Setup → Translation Language Settings → Add | Language **Hindi**, Active checked, Translators: your admin user. Needs `Language.settings` deployed first (end-user and platform languages on) |
 
 Deployed from source instead of clicked (LAMS-005): Digital Experiences on (`Communities.settings`), end-user and platform-only languages on (`Language.settings`), Business Hours `LAMS IST` (`BusinessHours.settings`).
+
+## 6. Mock endpoints
+
+Public Beeceptor mocks for the five outbound integrations (LAMS-006). Rules, trigger values and response bodies are in [mocks/README.md](../../../mocks/README.md); base URLs are in [mocks/endpoints.json](../../../mocks/endpoints.json). Open endpoints, no credentials: External Credentials in LAMS-040 get dummy values.
+
+| Integration (Named Credential, LAMS-040) | Base URL | Method + path | Rules |
+| --- | --- | --- | --- |
+| Credit_Bureau | `https://lams-bureau.free.beeceptor.com` | `POST /v1/credit-score` | 3 (503, 685, 790) |
+| KYC_Service (SOAP 1.1) | `https://lams-kyc.free.beeceptor.com` | `POST /kyc`, `SOAPAction: verifyKyc` | 3 (Rejected, Fault 500, Verified) |
+| Payout_Service | `https://lams-payout.free.beeceptor.com` | `POST /v1/payouts` | 3 (503, 422, success) |
+| SMS_Gateway | `https://lams-sms.free.beeceptor.com` | `POST /v1/messages` | 2 (500, 202) |
+| Core_Banking | `https://lams-corebank.free.beeceptor.com` | `POST /v1/postings` | 2 (503, 201) |
+
+**Free-plan limits:** 3 mock rules and 50 requests per day per endpoint (beeceptor.com/pricing, checked 2026-11-27). 50 a day is enough for demos, but a retry loop (3 attempts per callout) uses it up quickly. Bulk tests use `HttpCalloutMock`, not the live mocks. If a cap blocks a demo, move that integration to a Postman mock server (failure chosen with the `x-mock-response-code` header).
+
+Every rule has its own body regex, so the rule order doesn't matter (Beeceptor inserts new rules at the top). Created under the developer's Beeceptor account, 2026-11-27 – 2026-11-30.
+
+**Check:** `powershell -ExecutionPolicy Bypass -File scripts/mocks/test-mocks.ps1` sends 13 requests; all 13 passed on 2026-11-30. Add `-Only Credit_Bureau` (etc.) to test one endpoint.
