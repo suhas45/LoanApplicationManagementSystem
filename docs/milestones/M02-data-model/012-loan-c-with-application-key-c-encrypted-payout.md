@@ -19,7 +19,7 @@ An accepted offer becomes a Loan__c record that carries the terms, disbursement 
 | Borrower__c | Lookup(Contact) | Required (proposed; the portal sharing set needs it); *Don't allow deletion*; child relationship `Loans` |
 | Loan_Product__c | Lookup(Loan_Product__c) | Required (proposed); *Don't allow deletion*; child relationship `Loans` |
 | Principal__c | Currency(16,2) | Required. = Approved_Amount__c |
-| Interest_Rate__c | Percent(3,2) | Copied from the application |
+| Interest_Rate__c | Percent(5,2) | Copied from the application. (Was Percent(3,2), which allows at most 9.99%; built as 5,2 like the application) |
 | Tenure__c | Number(3,0) | Months; copied |
 | EMI_Amount__c | Currency(16,2) | Copied |
 | Processing_Fee_Amount__c | Currency(16,2) | Principal × product fee |

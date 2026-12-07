@@ -311,6 +311,14 @@
         <relatedList>Application_Document__c.Loan_Application__c</relatedList>
     </relatedLists>
     <relatedLists>
+        <fields>NAME</fields>
+        <fields>Status__c</fields>
+        <fields>Principal__c</fields>
+        <fields>Disbursement_Status__c</fields>
+        <fields>Overdue_Bucket__c</fields>
+        <relatedList>Loan__c.Loan_Application__c</relatedList>
+    </relatedLists>
+    <relatedLists>
         <fields>TASK.SUBJECT</fields>
         <fields>TASK.WHO_NAME</fields>
         <fields>ACTIVITY.TASK</fields>

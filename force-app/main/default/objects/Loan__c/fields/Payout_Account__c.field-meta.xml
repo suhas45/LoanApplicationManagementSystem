@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payout_Account__c</fullName>
+    <description>Account the money is paid to: the borrower&apos;s, or the dealer&apos;s for Auto loans. Classic encryption; shown as XXXXXXXX9012 without View Encrypted Data (BR-72).</description>
+    <label>Payout Account</label>
+    <length>20</length>
+    <maskChar>X</maskChar>
+    <maskType>lastFour</maskType>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>EncryptedText</type>
+</CustomField>

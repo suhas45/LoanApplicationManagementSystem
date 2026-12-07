@@ -523,7 +523,7 @@ Document\_Type\_\_c, Mandatory\_\_c (copied), Status\_\_c (Requested, Uploaded, 
 | Overdue\_Amount\_\_c | Roll-up SUM | EMI Balance\_Due\_\_c where Status = Overdue |
 | Next\_Due\_Date\_\_c | Roll-up MIN | EMI Due\_Date\_\_c where Status not in (Paid, Cancelled) |
 | Days\_Past\_Due\_\_c | Number | Set nightly |
-| Overdue\_Bucket\_\_c | Formula (Text) | Current, Soft, Watch, Substandard, Critical |
+| Overdue\_Bucket\_\_c | Formula (Text) | Current, Soft, Watch, Substandard, Critical (BR-49: day 90 is Substandard, 91+ Critical) |
 
 Change Data Capture is on for Loan\_\_c and Payment\_\_c.
 

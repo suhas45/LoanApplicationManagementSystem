@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Overdue_Bucket__c</fullName>
+    <description>BR-49 bucket from Days_Past_Due__c. Day 90 is Substandard, 91+ Critical.</description>
+    <externalId>false</externalId>
+    <formula>IF(BLANKVALUE(Days_Past_Due__c, 0) &lt;= 0, &quot;Current&quot;,
+  IF(Days_Past_Due__c &lt;= 30, &quot;Soft&quot;,
+  IF(Days_Past_Due__c &lt;= 60, &quot;Watch&quot;,
+  IF(Days_Past_Due__c &lt;= 90, &quot;Substandard&quot;, &quot;Critical&quot;))))</formula>
+    <inlineHelpText>BR-49: 0 Current, 1-30 Soft, 31-60 Watch, 61-90 Substandard, 91+ Critical.</inlineHelpText>
+    <label>Overdue Bucket</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

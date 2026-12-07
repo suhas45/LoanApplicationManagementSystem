@@ -49,7 +49,7 @@ The Lead copies of PAN and income (LAMS-095) need no rule here, because Operatio
 
 - **FLS is enforced everywhere the platform renders data:** record pages, list views, related lists, reports, search results and the API. Custom Apex in system mode is the exception, which is why later classes use `WITH USER_MODE` or `Security.stripInaccessible`.
 - **Formula fields ignore the FLS of the fields they reference.** A visible formula over a hidden field leaks the value, so the derived fields must be hidden too.
-- **View Encrypted Data** is all or nothing for every Classic-encrypted field in the org. Apex always reads the decrypted value, and masking is only a display behaviour. Never write the raw value to a log (IntegrationLogger masks it, LAMS-039).
+- **View Encrypted Data** is all or nothing for every Classic-encrypted field in the org. It is not only a display behaviour: in LAMS-012, anonymous Apex run by an admin without the permission read `XXXXXXXX9012` back, so code gets the masked value too unless the running user has the permission. PayoutService (LAMS-056) must run as an Operations user and be tested to send the full number. Never write the raw value to a log (IntegrationLogger masks it, LAMS-039).
 - Field history (LAMS-028) obeys FLS as well, so a hidden field's old and new values don't show in History.
 
 ## Done when
