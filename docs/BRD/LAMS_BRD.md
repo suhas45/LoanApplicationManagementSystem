@@ -684,6 +684,7 @@ One hierarchy custom setting, **LAMS\_Settings\_\_c**, holds every switch and bu
 - Apex: only through the **FeatureToggle** class. System features call `LAMS_Settings__c.getOrgDefaults()`; only user-scoped toggles (Agentforce\_Enabled\_\_c) call `getInstance()`. This fixes a v1 risk: platform-event triggers and some async jobs run as the Automated Process user, where per-user overrides would silently not apply.
 - Flows and validation rules: `$Setup.LAMS_Settings__c`.
 - A switched-off feature is skipped cleanly with a manual fallback (BR-80). Each test class runs once with the toggle on and once with it off.
+- **Missing settings row (changed v2.3, LAMS-019).** Until the post-deploy script creates the org row, feature switches read as **off** (BR-80), but the three **mock-mode** switches (bureau, KYC, payout) read as **on**: for them "off" means calling the real service, which is not a safe fallback. Thresholds throw `SettingsMissingException` (custom label `LAMS_Error_Settings_Missing`) and never fall back to a hardcoded number.
 
 **Custom labels:** every validation message, email subject, flow screen text and portal label, translated to Hindi in Translation Workbench (BR-54).
 

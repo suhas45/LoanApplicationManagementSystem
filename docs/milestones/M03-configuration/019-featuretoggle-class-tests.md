@@ -44,7 +44,7 @@
 Rules:
 
 - Cache the org default once per transaction in `private static LAMS_Settings__c orgSettings`. A new transaction always re-reads, which meets NFR-13.
-- Boolean getters return `value == true`. A missing org-default row reads as **off**, which is the safe manual fallback (BR-80).
+- Boolean getters return `value == true`. A missing org-default row reads as **off**, which is the safe manual fallback (BR-80). **Built differently (LAMS-019):** the three mock-mode getters return **true** when the org row is missing, because "off" means calling the real service. A saved row with mock mode false still means live.
 - Threshold getters **never fall back to a hardcoded number** (NFR-09). If the value is null, throw `SettingsMissingException` with `System.Label.LAMS_Error_Settings_Missing`.
 - No other class may call `LAMS_Settings__c.getOrgDefaults()` / `getInstance()`. Flows and validation rules use `$Setup.LAMS_Settings__c` instead.
 
@@ -54,7 +54,7 @@ Rules:
 | --- | --- | --- |
 | `systemTogglesOn` | Org default with all 12 system checkboxes true | Every `is…()` returns true |
 | `systemTogglesOff` | Org default with all false | Every `is…()` returns false |
-| `noOrgDefaultMeansOff` | No settings row | Boolean getters return false; `autoApproveMaxAmount()` throws `SettingsMissingException` |
+| `noOrgDefaultMeansOff` (built as `noOrgDefaultMeansOffButMockOn`) | No settings row | Feature getters return false, **mock-mode getters return true**; `autoApproveMaxAmount()` throws `SettingsMissingException` |
 | `thresholdsReturnValues` | Org default with §12 defaults | Each threshold getter returns the stored value |
 | `userOverrideIgnoredForSystemToggles` | Org default `Auto_Approve_Enabled__c = false`; user-level row for a test user with it true | Under `System.runAs(user)`, `isAutoApproveEnabled()` is **false** (this is the v1 bug fix) |
 | `agentforceUserOverride` | Org default `Agentforce_Enabled__c = false`; user-level row true for user A | `isAgentforceEnabled(userA.Id)` true, `isAgentforceEnabled(userB.Id)` false; under `runAs(userA)` `isAgentforceEnabled()` true |

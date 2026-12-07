@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>LAMS_Error_Settings_Missing</fullName>
+        <categories>LAMS,Error</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>LAMS settings missing</shortDescription>
+        <value>LAMS settings are not set up. Ask an administrator to run the settings script.</value>
+    </labels>
+</CustomLabels>
