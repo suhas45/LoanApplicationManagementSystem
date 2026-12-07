@@ -44,7 +44,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Duplicate-rule alert and PAN-format messages are hardcoded text** (LAMS-008). Move them to custom labels in LAMS-021.
 - **Picklist defaults are applied on save, not in memory** (LAMS-009, corrected in LAMS-010). A plain Apex insert does get Status Draft and Channel Branch, but `app.Status__c` is `null` until the record is saved. Code that reads it before insert (LAMS-035, LAMS-069) must set it or use `SObjectType.newSObject(recordTypeId, true)`.
 - **Purpose per record type is a UI filter only** (LAMS-009). The API can save a Home purpose on a Personal application. Add a validation rule in M05 if the partner API (LAMS-069) should be held to it.
-- **The temporary all-fields layout `Loan Application Layout`** is assigned to all four record types (LAMS-009). LAMS-015 replaces it with per-record-type layouts and Dynamic Forms.
+- ~~**The temporary all-fields layout `Loan Application Layout`**~~ (LAMS-009). Replaced and deleted in LAMS-015.
 - **Hardcoded message** "Choose an active loan product." on the product lookup filter (LAMS-009). Custom labels can't be used in lookup filter messages, so keep it short and plain.
 - **`EMI__c` uses `EXP(n * LN(1 + r))`, not `^`** (LAMS-011). The `^` operator fails ("Out of range argument to POWER()") when the exponent is a field. The spec file still shows `^`; the deployed formula is the source of truth. LAMS-034 (calculator LWC) and LAMS-055 (EMI schedule) must match it on the worked values: 8,979 / 7,183 / 10,000 / 53,984.
 - **The payout account is masked in Apex too** (LAMS-012). Anonymous Apex run by the admin, who has no View Encrypted Data, read `XXXXXXXX9012`. PayoutService (LAMS-056) must run as a user with the permission (Operations, LAMS-027) and its test must check that the full number reaches the callout. `scripts/apex/check-loan.apex` assumes the running user does **not** have it.
@@ -54,7 +54,11 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **`EMI_Instalment__c.Late_Fee_Charges__c` is not built yet** (LAMS-013). BRD §10.6 lists it, but LAMS-059 adds it with the overdue batch that uses it.
 - **The worked example's late fee is 179.58; LAMS-059 rounds fees to Rs 1 (180)** (LAMS-013). The LAMS-013 check types the fee in, so it only proves the roll-up maths, not the fee rule.
 - **No tabs for EMI Instalment and Payment** (LAMS-013). They are reached through the Loan's related lists; reports cover the rest.
-- **The standard Case Layout carries the Loan Service Request fields for now** (LAMS-014). The record type uses it, and Request Type is optional there. LAMS-015 gives the record type its own layout with Request Type required.
+- ~~**The standard Case Layout carries the Loan Service Request fields for now**~~ (LAMS-014). Done in LAMS-015: own layout, section removed from Case Layout. The record type uses it, and Request Type is optional there. LAMS-015 gives the record type its own layout with Request Type required.
 - **Case Origin now has Portal and Agent org-wide** (LAMS-014). Standard value sets are shared by every Case; the Loan Service Request record type shows only Portal, Agent and Phone.
 - **Loan_Event__e.Event_Type__c is free text** (LAMS-014). The seven values live in LoanEventPublisher (LAMS-036); nothing stops a typo, so publish only through that class.
 - **Apex `==` on strings ignores case** (LAMS-014). `'abc' == 'ABC'` is true. Use `.equals()` where case matters (the check script's label tripped on this).
+- **LAMS-015 is built and deployed but not ticked**: the Dynamic Forms visibility rules, the borrower pages and the screenshots need a hand check in the org.
+- **Status is read-only on the application pages** (LAMS-015, proposed by the spec). An admin can't change it by hand any more; flows (M06) will. To test the Decision section now, set Status from Apex or the API.
+- **`Contact-Contact Layout` is unassigned** (LAMS-015). Everyone uses `Contact-Borrower Layout`; the old one stays in source but nothing points to it.
+- **Lightning pages are activated for desktop only** (LAMS-015). Phone falls back to the page layouts, which carry the same sections but no visibility rules.

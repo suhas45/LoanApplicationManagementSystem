@@ -141,7 +141,7 @@
         <type>Default</type>
     </actionOverrides>
     <allowInChatterGroups>false</allowInChatterGroups>
-    <compactLayoutAssignment>SYSTEM</compactLayoutAssignment>
+    <compactLayoutAssignment>LAMS_Loan_Compact</compactLayoutAssignment>
     <deploymentStatus>Deployed</deploymentStatus>
     <description>A disbursed or to-be-disbursed loan: terms, disbursement and servicing state. One per application (Application_Key__c). BRD §10.5.</description>
     <enableActivities>true</enableActivities>

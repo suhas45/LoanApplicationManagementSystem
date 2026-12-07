@@ -2,6 +2,11 @@
 <Profile xmlns="http://soap.sforce.com/2006/04/metadata">
     <!-- Partial profile: only what LAMS changes on System Administrator. A profile deploy only changes the elements it contains.
          Admin access to LAMS objects lives here until the M04 permission sets exist (LAMS-024). -->
+    <applicationVisibilities>
+        <application>LAMS</application>
+        <default>false</default>
+        <visible>true</visible>
+    </applicationVisibilities>
     <custom>false</custom>
     <fieldPermissions>
         <editable>true</editable>
@@ -524,10 +529,13 @@
         <readable>true</readable>
     </fieldPermissions>
     <layoutAssignments>
+        <layout>Contact-Borrower Layout</layout>
+    </layoutAssignments>
+    <layoutAssignments>
         <layout>Integration_Log__c-Integration Log Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Case-Case Layout</layout>
+        <layout>Case-Loan Service Request Layout</layout>
         <recordType>Case.Loan_Service_Request</recordType>
     </layoutAssignments>
     <layoutAssignments>
@@ -543,22 +551,22 @@
         <layout>Application_Document__c-Application Document Layout</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Loan_Application__c-Loan Application Layout</layout>
+        <layout>Loan_Application__c-Loan Application - Personal</layout>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Loan_Application__c-Loan Application Layout</layout>
+        <layout>Loan_Application__c-Loan Application - Personal</layout>
         <recordType>Loan_Application__c.Personal</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Loan_Application__c-Loan Application Layout</layout>
+        <layout>Loan_Application__c-Loan Application - Home</layout>
         <recordType>Loan_Application__c.Home</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Loan_Application__c-Loan Application Layout</layout>
+        <layout>Loan_Application__c-Loan Application - Auto</layout>
         <recordType>Loan_Application__c.Auto</recordType>
     </layoutAssignments>
     <layoutAssignments>
-        <layout>Loan_Application__c-Loan Application Layout</layout>
+        <layout>Loan_Application__c-Loan Application - Business</layout>
         <recordType>Loan_Application__c.Business</recordType>
     </layoutAssignments>
     <layoutAssignments>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LAMS_Loan_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Borrower__c</fields>
+    <fields>Status__c</fields>
+    <fields>Outstanding_Principal__c</fields>
+    <fields>Next_Due_Date__c</fields>
+    <fields>Overdue_Bucket__c</fields>
+    <label>LAMS Loan Compact</label>
+</CompactLayout>
