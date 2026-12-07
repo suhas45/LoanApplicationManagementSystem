@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>EMI__c</fullName>
+    <description>Monthly instalment, reducing balance, rounded to Rs 1 (BR-39). Principal = Approved_Amount__c, else Amount__c. Rate = Interest_Rate__c, else the product&apos;s rate (drafts). Rate 0 = P / n. (1+r)^n is written EXP(n * LN(1+r)) because the ^ operator fails when the exponent is a field.</description>
+    <formula>IF(OR(ISBLANK(Tenure__c), Tenure__c &lt;= 0), 0,
+  IF(BLANKVALUE(Interest_Rate__c, Loan_Product__r.Interest_Rate__c) = 0,
+    ROUND(BLANKVALUE(Approved_Amount__c, Amount__c) / Tenure__c, 0),
+    ROUND(
+      BLANKVALUE(Approved_Amount__c, Amount__c)
+      * (BLANKVALUE(Interest_Rate__c, Loan_Product__r.Interest_Rate__c) / 12)
+      * EXP(Tenure__c * LN(1 + BLANKVALUE(Interest_Rate__c, Loan_Product__r.Interest_Rate__c) / 12))
+      / (EXP(Tenure__c * LN(1 + BLANKVALUE(Interest_Rate__c, Loan_Product__r.Interest_Rate__c) / 12)) - 1),
+    0)))</formula>
+    <inlineHelpText>BR-39: reducing-balance EMI rounded to Rs 1, on the approved amount if set, else the requested amount. Uses the product&apos;s rate until the rate is copied on submit.</inlineHelpText>
+    <label>EMI</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>0</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

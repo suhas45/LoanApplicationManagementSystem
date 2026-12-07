@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Risk_Grade__c</fullName>
+    <description>A-E from the credit score (BR-14). Blank until a score exists.</description>
+    <externalId>false</externalId>
+    <formula>IF(ISBLANK(Credit_Score__c), &quot;&quot;,
+  IF(Credit_Score__c &gt;= 780, &quot;A&quot;,
+  IF(Credit_Score__c &gt;= 740, &quot;B&quot;,
+  IF(Credit_Score__c &gt;= 700, &quot;C&quot;,
+  IF(Credit_Score__c &gt;= 650, &quot;D&quot;, &quot;E&quot;)))))</formula>
+    <inlineHelpText>BR-14: 780+ = A, 740-779 = B, 700-739 = C, 650-699 = D, below 650 = E. Blank until a credit score exists.</inlineHelpText>
+    <label>Risk Grade</label>
+    <required>false</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Text</type>
+    <unique>false</unique>
+</CustomField>

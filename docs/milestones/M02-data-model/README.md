@@ -17,7 +17,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-008](008-contact-custom-fields-pan-duplicate-rule.md) · Contact custom fields + PAN Duplicate Rule · `S` — done 2026-12-07
 - [x] [LAMS-009](009-loan-application-c-fields-4-record-types.md) · Loan_Application__c fields, 4 record types, picklists · `L` — done 2026-12-07
 - [x] [LAMS-010](010-application-document-c-roll-ups-docs-complete-c.md) · Application_Document__c, roll-ups, Docs_Complete__c · `M` — done 2026-12-07
-- [ ] [LAMS-011](011-formulas-risk-grade-emi-emi-to-income-ltv.md) · Formulas: Risk_Grade, EMI, EMI_To_Income, LTV · `M`
+- [x] [LAMS-011](011-formulas-risk-grade-emi-emi-to-income-ltv.md) · Formulas: Risk_Grade, EMI, EMI_To_Income, LTV · `M` — done 2026-12-07 (AC-09 ₹8,979 checked)
 - [ ] [LAMS-012](012-loan-c-with-application-key-c-encrypted-payout.md) · Loan__c with Application_Key__c, encrypted Payout_Account__c · `M`
 - [ ] [LAMS-013](013-emi-instalment-c-payment-c-loan-roll-ups-and.md) · EMI_Instalment__c, Payment__c, loan roll-ups and formulas · `M`
 - [ ] [LAMS-014](014-case-record-type-fields-integration-log-c-loan.md) · Case record type + fields, Integration_Log__c, Loan_Event__e, CDC · `M`
@@ -46,3 +46,4 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Purpose per record type is a UI filter only** (LAMS-009). The API can save a Home purpose on a Personal application. Add a validation rule in M05 if the partner API (LAMS-069) should be held to it.
 - **The temporary all-fields layout `Loan Application Layout`** is assigned to all four record types (LAMS-009). LAMS-015 replaces it with per-record-type layouts and Dynamic Forms.
 - **Hardcoded message** "Choose an active loan product." on the product lookup filter (LAMS-009). Custom labels can't be used in lookup filter messages, so keep it short and plain.
+- **`EMI__c` uses `EXP(n * LN(1 + r))`, not `^`** (LAMS-011). The `^` operator fails ("Out of range argument to POWER()") when the exponent is a field. The spec file still shows `^`; the deployed formula is the source of truth. LAMS-034 (calculator LWC) and LAMS-055 (EMI schedule) must match it on the worked values: 8,979 / 7,183 / 10,000 / 53,984.

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LTV__c</fullName>
+    <description>Loan-to-value: (Approved_Amount__c, else Amount__c) / Property_Value__c (Home) or Vehicle_Price__c (Auto) (BR-11, BR-25). Blank otherwise.</description>
+    <formula>IF(BLANKVALUE(Property_Value__c, 0) &gt; 0,
+  BLANKVALUE(Approved_Amount__c, Amount__c) / Property_Value__c,
+  IF(BLANKVALUE(Vehicle_Price__c, 0) &gt; 0,
+    BLANKVALUE(Approved_Amount__c, Amount__c) / Vehicle_Price__c,
+    NULL))</formula>
+    <inlineHelpText>BR-11, BR-25: amount (approved if set) / property value or vehicle price. Blank for products without either.</inlineHelpText>
+    <label>LTV</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Percent</type>
+</CustomField>

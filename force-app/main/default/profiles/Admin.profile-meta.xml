@@ -4,6 +4,26 @@
          Admin access to LAMS objects lives here until the M04 permission sets exist (LAMS-024). -->
     <custom>false</custom>
     <fieldPermissions>
+        <editable>false</editable>
+        <field>Loan_Application__c.EMI_To_Income__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Loan_Application__c.EMI__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Loan_Application__c.LTV__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
+        <editable>false</editable>
+        <field>Loan_Application__c.Risk_Grade__c</field>
+        <readable>true</readable>
+    </fieldPermissions>
+    <fieldPermissions>
         <editable>true</editable>
         <field>Application_Document__c.Mandatory__c</field>
         <readable>true</readable>
