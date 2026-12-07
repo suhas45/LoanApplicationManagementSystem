@@ -609,7 +609,7 @@ Access starts closed (Private OWDs) and opens through role hierarchy, one criter
 
 **Role hierarchy:** Credit Head → Credit Manager → Loan Officer; Credit Head → Operations Officer.
 
-**Profiles:** LAMS Internal User (stripped clone of Standard User) for the four staff roles; LAMS Borrower (Customer Community Login); System Administrator; Integration User profile (Salesforce Integration licence).
+**Profiles:** LAMS Internal User (Salesforce licence) and LAMS Internal Platform User (Salesforce Platform licence) for the staff roles, both stripped to Account and Contact access with PAN and income hidden; LAMS Borrower (Customer Community Login); System Administrator; Integration User profile (Salesforce Integration licence). Case access comes from the LAMS_Case_Access permission set, not the profile (changed v2.3, LAMS-023). The profiles are built from source: a profile deployed from XML starts from its licence's base permissions, and the file switches off what LAMS doesn't use.
 
 **Permission sets**
 
