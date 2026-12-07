@@ -58,7 +58,7 @@ The Lead copies of PAN and income (LAMS-095) need no rule here, because Operatio
 
 - [ ] AC-14: logged in as an Operations Officer, PAN__c, Monthly_Income__c and Credit_Score__c don't appear on the Contact or Application record page, in any list view column, in report builder field lists or in global search results
 - [ ] The derived fields marked (p) are hidden from Operations too, or the decision not to hide them is noted in the Parking lot
-- [ ] A Loan Officer sees `XXXXXXXX1234` for Payout_Account__c; an Operations Officer sees the full number
+- [ ] A Loan Officer sees `XXXXXXXX1234` for Payout_Account__c; an Operations Officer sees the full number. *(Built: the matrix above hides the field from Loan Officers completely, so they can't even query it. The mask is shown to users who can see the field without View Encrypted Data, such as the System Administrator. `LamsFieldSecurityTest.payoutAccountMaskedWithoutViewEncryptedData` checks all three cases.)*
 - [ ] `LamsFieldSecurityTest` passes
 - [ ] Meets the [Definition of Done](../README.md#definition-of-done)
 

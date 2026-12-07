@@ -15,7 +15,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-024](024-8-permission-sets-3-custom-permissions.md) · 8 permission sets + 3 custom permissions · `L` — done 2026-12-07 (10 sets, 23/23 checks; LAMS-027 FLS matrix included)
 - [x] [LAMS-025](025-permission-set-groups-muting-set.md) · Permission set groups + muting set · `S` — done 2026-12-07 (4 groups Updated; Credit Manager products Read only)
 - [x] [LAMS-026](026-owds-criteria-sharing-rule.md) · OWDs + criteria sharing rule · `S` — done 2026-12-07 (OWDs Private; both rules checked; user-level checks in LAMS-029)
-- [ ] [LAMS-027](027-fls-pan-income-score-view-encrypted-data.md) · FLS (PAN, income, score), View Encrypted Data · `S`
+- [x] [LAMS-027](027-fls-pan-income-score-view-encrypted-data.md) · FLS (PAN, income, score), View Encrypted Data · `S` — done 2026-12-07 (LamsFieldSecurityTest 5/5; AC-14 login check in LAMS-029)
 - [ ] [LAMS-028](028-field-history-tracking.md) · Field History Tracking · `S`
 - [ ] [LAMS-029](029-test-users-and-group-assignments.md) · Test users and group assignments · `S`
 - [ ] [LAMS-030](030-lamssettings-lwc-lamssettingscontroller-tests.md) · lamsSettings LWC + LamsSettingsController + tests · `M`
@@ -43,4 +43,6 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Group labels end in "Group"** (LAMS-025), for example *LAMS Loan Officer Group*. A group label can't equal a permission set label. Use the API names (`LAMS_Loan_Officer_Group` …) when assigning in LAMS-029.
 - **LAMS-026 user-level checks wait for LAMS-029:** "Operations can't see a Draft application but can read it once Approved" and "the Credit Head can edit a product, a Credit Manager can't". The share rows are already proven (`scripts/apex/check-sharing.apex` and the committed status walk-through).
 - **Opportunity OWD is Private** (LAMS-026). Not in the spec, but forced: Opportunity can't be more open than Account. LAMS doesn't use Opportunity.
-- **Criteria-rule shares appear only after commit** (LAMS-026). Anonymous Apex that inserted an Approved application and rolled back never saw the Operations share. Check in LAMS-027 how this behaves inside an Apex test before writing any sharing assertion there.
+- **Criteria-rule shares appear only after commit** (LAMS-026). Anonymous Apex that inserted an Approved application and rolled back never saw the Operations share. **Confirmed in LAMS-027: the same happens inside an Apex test**, so criteria-rule access can't be asserted in Apex. Check it with `scripts/apex/check-sharing.apex` on committed data and by logging in.
+- **AC-14 login check is still open** (LAMS-027). Once LAMS-029 creates the Operations Officer, turn on *Administrators Can Log in as Any User*. Then check that PAN, Monthly Income and Credit Score are absent from the Contact and Application pages, list view columns, report builder and global search. Tick AC-14 then.
+- **`System.runAs` enforces record sharing even in a `without sharing` test class** (LAMS-027). Tests that read private records as another user need a share (owner, role or a manual `__Share` row) first.
