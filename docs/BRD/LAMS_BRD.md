@@ -646,6 +646,8 @@ The group labels end in "Group" (for example *LAMS Loan Officer Group*, API name
 - Role hierarchy: Credit Managers and the Credit Head see applications owned by the Loan Officers below them.
 - **Owner assignment (new, BR-07):** at submission, portal and partner applications are reassigned to the active Loan Officer with the fewest open applications. A queue is not used because role hierarchy does not open queue-owned records to managers.
 - Criteria sharing rule: applications with Status Approved or Offer Accepted → Operations Officer role, Read Only.
+- Owner sharing rule (LAMS-026): Loan\_Product\_\_c records owned by All Internal Users → Credit Head role, Read/Write. Products are Public Read Only, so without it the Credit Head can't edit products someone else owns (BR-74).
+- Opportunity OWD is Private (LAMS-026): LAMS doesn't use it, but Salesforce requires Opportunity to be no more open than Account.
 - Apex managed sharing: Loan\_\_c shared Read/Write with Assigned\_Officer\_\_c (reason Assigned\_Officer); the old share is removed on reassignment.
 - Portal sharing set: Loan\_Application\_\_c.Borrower\_\_c, Loan\_\_c.Borrower\_\_c and Case.ContactId = User.ContactId, plus the user's own Account (User.AccountId), which also covers its Contact (under Controlled by Parent a Contact cannot be a sharing-set target). Child records follow their parent.
 

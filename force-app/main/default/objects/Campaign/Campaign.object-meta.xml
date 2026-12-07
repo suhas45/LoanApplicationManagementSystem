@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Partial standard object: only what LAMS sets. Every officer can read campaigns; only LAMS_Policy_Admin with Marketing User edits them. Portal users never see campaigns. LAMS-026. -->
+    <externalSharingModel>Private</externalSharingModel>
+    <sharingModel>Read</sharingModel>
+</CustomObject>

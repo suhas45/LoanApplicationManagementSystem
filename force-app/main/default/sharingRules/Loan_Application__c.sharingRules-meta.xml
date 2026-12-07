@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingCriteriaRules>
+        <fullName>Approved_Applications_to_Operations</fullName>
+        <accessLevel>Read</accessLevel>
+        <description>Operations need approved applications to disburse. Re-evaluated on every save, so access ends when the status moves on (BR-70, LAMS-026).</description>
+        <label>Approved Applications to Operations</label>
+        <sharedTo>
+            <role>Operations_Officer</role>
+        </sharedTo>
+        <criteriaItems>
+            <field>Status__c</field>
+            <operation>equals</operation>
+            <value>Approved,Offer Accepted</value>
+        </criteriaItems>
+        <includeRecordsOwnedByAll>true</includeRecordsOwnedByAll>
+    </sharingCriteriaRules>
+</SharingRules>

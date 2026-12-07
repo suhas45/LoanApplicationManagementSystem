@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SharingRules xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sharingOwnerRules>
+        <fullName>Products_Editable_by_Credit_Head</fullName>
+        <accessLevel>Edit</accessLevel>
+        <description>Products are Public Read Only; the Credit Head needs record-level write to edit products someone else owns (BR-74, LAMS-026).</description>
+        <label>Products Editable by Credit Head</label>
+        <sharedTo>
+            <role>Credit_Head</role>
+        </sharedTo>
+        <sharedFrom>
+            <allInternalUsers></allInternalUsers>
+        </sharedFrom>
+    </sharingOwnerRules>
+</SharingRules>

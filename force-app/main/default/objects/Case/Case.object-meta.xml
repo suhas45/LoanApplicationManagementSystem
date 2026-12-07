@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- Partial standard object: only what LAMS sets. Service requests are private; opened by assignment rules (LAMS-078) and the portal sharing set (LAMS-077). LAMS-026. -->
+    <externalSharingModel>Private</externalSharingModel>
+    <sharingModel>Private</sharingModel>
+</CustomObject>

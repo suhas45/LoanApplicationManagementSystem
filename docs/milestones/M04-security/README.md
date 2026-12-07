@@ -14,7 +14,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-023](023-profiles-lams-internal-user-lams-borrower.md) · Profiles: LAMS Internal User, LAMS Borrower, Integration · `M` — done 2026-12-07 (3 profiles from source; Case moved to LAMS_Case_Access)
 - [x] [LAMS-024](024-8-permission-sets-3-custom-permissions.md) · 8 permission sets + 3 custom permissions · `L` — done 2026-12-07 (10 sets, 23/23 checks; LAMS-027 FLS matrix included)
 - [x] [LAMS-025](025-permission-set-groups-muting-set.md) · Permission set groups + muting set · `S` — done 2026-12-07 (4 groups Updated; Credit Manager products Read only)
-- [ ] [LAMS-026](026-owds-criteria-sharing-rule.md) · OWDs + criteria sharing rule · `S`
+- [x] [LAMS-026](026-owds-criteria-sharing-rule.md) · OWDs + criteria sharing rule · `S` — done 2026-12-07 (OWDs Private; both rules checked; user-level checks in LAMS-029)
 - [ ] [LAMS-027](027-fls-pan-income-score-view-encrypted-data.md) · FLS (PAN, income, score), View Encrypted Data · `S`
 - [ ] [LAMS-028](028-field-history-tracking.md) · Field History Tracking · `S`
 - [ ] [LAMS-029](029-test-users-and-group-assignments.md) · Test users and group assignments · `S`
@@ -32,7 +32,7 @@ Tick items here; the linked file says what to build.
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
 
-- **Role "Account owner access" levels are all `Edit` today** (LAMS-022). The retrieved role files have `caseAccessLevel`, `contactAccessLevel` and `opportunityAccessLevel` = Edit, the only value allowed while those OWDs are Public Read/Write. In LAMS-026, after making the OWDs Private: remove `contactAccessLevel` (Contact becomes Controlled by Parent) and set Case and Opportunity to the spec's defaults (None or Read). Then redeploy the roles and retrieve them again.
+- ~~**Role "Account owner access" levels are all `Edit` today**~~ Done in LAMS-026: Case and Opportunity set to None. The org still reports `contactAccessLevel` Edit, which has no effect under Controlled by Parent, so it stays in the files to match the org. (LAMS-022) The retrieved role files have `caseAccessLevel`, `contactAccessLevel` and `opportunityAccessLevel` = Edit, the only value allowed while those OWDs are Public Read/Write. In LAMS-026, after making the OWDs Private: remove `contactAccessLevel` (Contact becomes Controlled by Parent) and set Case and Opportunity to the spec's defaults (None or Read). Then redeploy the roles and retrieve them again.
 - **The 18 sample roles from the Developer Edition** (CEO, CFO, …) are left in place. LAMS doesn't use them.
 - **Case is not on the LAMS Internal User profile** (LAMS-023). The 023 table said Case R C E on the profile, but LAMS-024 (v2.3) puts Case in `LAMS_Case_Access`. We followed v2.3 so nothing is granted twice. The profile still holds the Case layout and record type assignment. Done in LAMS-024: LAMS_Case_Access has Create, matching BRD §11.
 - **Contact sample fields `Languages__c` and `Level__c`** (from the Developer Edition) are editable on the Platform and Borrower profiles by licence default. They aren't LAMS fields and aren't on any layout, so they're left out of source; otherwise the profiles wouldn't deploy to an org without them.
@@ -41,3 +41,6 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Platform-licence assignability is untested** until LAMS-029 creates a Salesforce Platform user. The check script proves LAMS_Loan_Officer, LAMS_Credit and LAMS_Operations hold no Lead, Campaign, Case or Opportunity access. The real proof is assigning them in LAMS-029.
 - **LAMS_Integration has `ApiUserOnly`.** Never assign it to a person: they would lose UI login. It's for the Integration user only (LAMS-068).
 - **Group labels end in "Group"** (LAMS-025), for example *LAMS Loan Officer Group*. A group label can't equal a permission set label. Use the API names (`LAMS_Loan_Officer_Group` …) when assigning in LAMS-029.
+- **LAMS-026 user-level checks wait for LAMS-029:** "Operations can't see a Draft application but can read it once Approved" and "the Credit Head can edit a product, a Credit Manager can't". The share rows are already proven (`scripts/apex/check-sharing.apex` and the committed status walk-through).
+- **Opportunity OWD is Private** (LAMS-026). Not in the spec, but forced: Opportunity can't be more open than Account. LAMS doesn't use Opportunity.
+- **Criteria-rule shares appear only after commit** (LAMS-026). Anonymous Apex that inserted an Approved application and rolled back never saw the Operations share. Check in LAMS-027 how this behaves inside an Apex test before writing any sharing assertion there.
