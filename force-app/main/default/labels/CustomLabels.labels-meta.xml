@@ -1,11 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>LAMS_Error_Settings_Missing</fullName>
-        <categories>LAMS,Error</categories>
+        <fullName>LAMS_Error_Generic</fullName>
+        <categories>LAMS Error</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>LAMS settings missing</shortDescription>
+        <shortDescription>Error generic</shortDescription>
+        <value>Something went wrong. Please try again or contact support.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Error_Settings_Missing</fullName>
+        <categories>LAMS Error</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error settings missing</shortDescription>
         <value>LAMS settings are not set up. Ask an administrator to run the settings script.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Portal_Maintenance</fullName>
+        <categories>LAMS Portal</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Portal maintenance</shortDescription>
+        <value>The portal is temporarily unavailable. Please try again later.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_Features</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings features</shortDescription>
+        <value>Features</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_Invalid_Value</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings invalid value</shortDescription>
+        <value>One or more values aren't valid. Numbers can't be negative.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_No_Permission</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings no permission</shortDescription>
+        <value>You don't have permission to change LAMS settings.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_Save</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings save</shortDescription>
+        <value>Save</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_Saved</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings saved</shortDescription>
+        <value>Settings saved.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_Thresholds</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings thresholds</shortDescription>
+        <value>Thresholds</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Settings_Title</fullName>
+        <categories>LAMS Settings</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings title</shortDescription>
+        <value>LAMS Settings</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Amount_Out_Of_Range</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR amount out of range</shortDescription>
+        <value>Amount must be within the product's minimum and maximum amount.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Approved_Amount_Too_High</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR approved amount too high</shortDescription>
+        <value>Approved amount can't be more than the requested amount.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Decision_Comments_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR decision comments required</shortDescription>
+        <value>Enter decision comments when approving an application with a Refer or Fail result.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Doc_Rejection_Reason_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR doc rejection reason required</shortDescription>
+        <value>Enter a reason when rejecting a document.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Docs_Incomplete</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR docs incomplete</shortDescription>
+        <value>All mandatory documents must be verified before the application can move to Under Review.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Offer_Accepted_Locked</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR offer accepted locked</shortDescription>
+        <value>Amount, tenure and approved amount can't be changed after the offer is accepted.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Override_Reason_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR override reason required</shortDescription>
+        <value>Enter an override reason when the credit score is entered manually.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Payment_Amount_Positive</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR payment amount positive</shortDescription>
+        <value>Payment amount must be greater than zero.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Payment_Locked</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR payment locked</shortDescription>
+        <value>A payment's amount, loan, reference, date and mode can't be changed after it is saved. Reverse it instead.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Rejection_Reason_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR rejection reason required</shortDescription>
+        <value>Select a rejection reason.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Score_Eligibility_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR score and eligibility required</shortDescription>
+        <value>An application can't be approved without a credit score and an eligibility result.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Tenure_Out_Of_Range</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR tenure out of range</shortDescription>
+        <value>Tenure must be within the product's minimum and maximum months.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Terms_Locked</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR terms locked</shortDescription>
+        <value>Product, amount and tenure can't be changed after the application is submitted.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Waiver_Not_Permitted</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR waiver not permitted</shortDescription>
+        <value>You don't have permission to waive late fees.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Waiver_Reason_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR waiver reason required</shortDescription>
+        <value>Enter a reason when waiving a late fee.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_VR_Withdrawal_Reason_Required</fullName>
+        <categories>LAMS Validation</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>VR withdrawal reason required</shortDescription>
+        <value>Enter a reason for withdrawing the application.</value>
     </labels>
 </CustomLabels>

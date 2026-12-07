@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Translations xmlns="http://soap.sforce.com/2006/04/metadata">
+    <customLabels>
+        <label>कुछ गलत हो गया। कृपया पुनः प्रयास करें या सहायता से संपर्क करें।</label>
+        <name>LAMS_Error_Generic</name>
+    </customLabels>
+    <customLabels>
+        <label>LAMS सेटिंग्स सेट नहीं हैं। किसी व्यवस्थापक से सेटिंग्स स्क्रिप्ट चलाने के लिए कहें।</label>
+        <name>LAMS_Error_Settings_Missing</name>
+    </customLabels>
+    <customLabels>
+        <label>पोर्टल अस्थायी रूप से उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।</label>
+        <name>LAMS_Portal_Maintenance</name>
+    </customLabels>
+    <customLabels>
+        <label>सुविधाएँ</label>
+        <name>LAMS_Settings_Features</name>
+    </customLabels>
+    <customLabels>
+        <label>एक या अधिक मान मान्य नहीं हैं। संख्याएँ ऋणात्मक नहीं हो सकतीं।</label>
+        <name>LAMS_Settings_Invalid_Value</name>
+    </customLabels>
+    <customLabels>
+        <label>आपको LAMS सेटिंग्स बदलने की अनुमति नहीं है।</label>
+        <name>LAMS_Settings_No_Permission</name>
+    </customLabels>
+    <customLabels>
+        <label>सहेजें</label>
+        <name>LAMS_Settings_Save</name>
+    </customLabels>
+    <customLabels>
+        <label>सेटिंग्स सहेजी गईं।</label>
+        <name>LAMS_Settings_Saved</name>
+    </customLabels>
+    <customLabels>
+        <label>सीमा मान</label>
+        <name>LAMS_Settings_Thresholds</name>
+    </customLabels>
+    <customLabels>
+        <label>LAMS सेटिंग्स</label>
+        <name>LAMS_Settings_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>राशि उत्पाद की न्यूनतम और अधिकतम सीमा के भीतर होनी चाहिए।</label>
+        <name>LAMS_VR_Amount_Out_Of_Range</name>
+    </customLabels>
+    <customLabels>
+        <label>स्वीकृत राशि अनुरोधित राशि से अधिक नहीं हो सकती।</label>
+        <name>LAMS_VR_Approved_Amount_Too_High</name>
+    </customLabels>
+    <customLabels>
+        <label>Refer या Fail परिणाम वाले आवेदन को स्वीकृत करते समय निर्णय टिप्पणी दर्ज करें।</label>
+        <name>LAMS_VR_Decision_Comments_Required</name>
+    </customLabels>
+    <customLabels>
+        <label>दस्तावेज़ अस्वीकार करते समय कारण दर्ज करें।</label>
+        <name>LAMS_VR_Doc_Rejection_Reason_Required</name>
+    </customLabels>
+    <customLabels>
+        <label>समीक्षा के लिए भेजने से पहले सभी अनिवार्य दस्तावेज़ों का सत्यापन होना चाहिए।</label>
+        <name>LAMS_VR_Docs_Incomplete</name>
+    </customLabels>
+    <customLabels>
+        <label>ऑफ़र स्वीकार होने के बाद राशि, अवधि और स्वीकृत राशि नहीं बदली जा सकती।</label>
+        <name>LAMS_VR_Offer_Accepted_Locked</name>
+    </customLabels>
+    <customLabels>
+        <label>क्रेडिट स्कोर मैन्युअल रूप से दर्ज करने पर ओवरराइड का कारण दर्ज करें।</label>
+        <name>LAMS_VR_Override_Reason_Required</name>
+    </customLabels>
+    <customLabels>
+        <label>भुगतान राशि शून्य से अधिक होनी चाहिए।</label>
+        <name>LAMS_VR_Payment_Amount_Positive</name>
+    </customLabels>
+    <customLabels>
+        <label>सहेजे जाने के बाद भुगतान की राशि, ऋण, संदर्भ, तिथि और माध्यम नहीं बदले जा सकते। इसके बजाय इसे रिवर्स करें।</label>
+        <name>LAMS_VR_Payment_Locked</name>
+    </customLabels>
+    <customLabels>
+        <label>अस्वीकृति का कारण चुनें।</label>
+        <name>LAMS_VR_Rejection_Reason_Required</name>
+    </customLabels>
+    <customLabels>
+        <label>क्रेडिट स्कोर और पात्रता परिणाम के बिना आवेदन स्वीकृत नहीं किया जा सकता।</label>
+        <name>LAMS_VR_Score_Eligibility_Required</name>
+    </customLabels>
+    <customLabels>
+        <label>अवधि उत्पाद की न्यूनतम और अधिकतम महीनों की सीमा के भीतर होनी चाहिए।</label>
+        <name>LAMS_VR_Tenure_Out_Of_Range</name>
+    </customLabels>
+    <customLabels>
+        <label>आवेदन जमा होने के बाद उत्पाद, राशि और अवधि नहीं बदली जा सकती।</label>
+        <name>LAMS_VR_Terms_Locked</name>
+    </customLabels>
+    <customLabels>
+        <label>आपको विलंब शुल्क माफ़ करने की अनुमति नहीं है।</label>
+        <name>LAMS_VR_Waiver_Not_Permitted</name>
+    </customLabels>
+    <customLabels>
+        <label>विलंब शुल्क माफ़ करते समय कारण दर्ज करें।</label>
+        <name>LAMS_VR_Waiver_Reason_Required</name>
+    </customLabels>
+    <customLabels>
+        <label>आवेदन वापस लेने का कारण दर्ज करें।</label>
+        <name>LAMS_VR_Withdrawal_Reason_Required</name>
+    </customLabels>
+</Translations>

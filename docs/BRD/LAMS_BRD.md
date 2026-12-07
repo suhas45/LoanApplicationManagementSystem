@@ -686,7 +686,7 @@ One hierarchy custom setting, **LAMS\_Settings\_\_c**, holds every switch and bu
 - A switched-off feature is skipped cleanly with a manual fallback (BR-80). Each test class runs once with the toggle on and once with it off.
 - **Missing settings row (changed v2.3, LAMS-019).** Until the post-deploy script creates the org row, feature switches read as **off** (BR-80), but the three **mock-mode** switches (bureau, KYC, payout) read as **on**: for them "off" means calling the real service, which is not a safe fallback. Thresholds throw `SettingsMissingException` (custom label `LAMS_Error_Settings_Missing`) and never fall back to a hardcoded number.
 
-**Custom labels:** every validation message, email subject, flow screen text and portal label, translated to Hindi in Translation Workbench (BR-54).
+**Custom labels:** every validation message, email subject, flow screen text and portal label, translated to Hindi in Translation Workbench (BR-54). Names follow `LAMS_<Area>_<Meaning>` (areas VR, Settings, Error, Portal; category `LAMS <Area>`). The Hindi values are kept in source in `translations/hi.translation-meta.xml` (LAMS-021).
 
 ## 13. Automation
 
