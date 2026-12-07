@@ -22,7 +22,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-013](013-emi-instalment-c-payment-c-loan-roll-ups-and.md) · EMI_Instalment__c, Payment__c, loan roll-ups and formulas · `M` — done 2026-12-07
 - [x] [LAMS-014](014-case-record-type-fields-integration-log-c-loan.md) · Case record type + fields, Integration_Log__c, Loan_Event__e, CDC · `M` — done 2026-12-07
 - [ ] [LAMS-015](015-page-layouts-lightning-record-pages-dynamic.md) · Page layouts, Lightning record pages (Dynamic Forms), LAMS app, tabs · `L`
-- [ ] [LAMS-016](016-seed-data-plans-4-products-checklists-demo.md) · Seed data plans: 4 products, checklists, demo borrowers · `S`
+- [x] [LAMS-016](016-seed-data-plans-4-products-checklists-demo.md) · Seed data plans: 4 products, checklists, demo borrowers · `S` — done 2026-12-07 (AC-09 ₹8,979 on seed data)
 
 ## Milestone exit checklist
 
@@ -62,3 +62,6 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Status is read-only on the application pages** (LAMS-015, proposed by the spec). An admin can't change it by hand any more; flows (M06) will. To test the Decision section now, set Status from Apex or the API.
 - **`Contact-Contact Layout` is unassigned** (LAMS-015). Everyone uses `Contact-Borrower Layout`; the old one stays in source but nothing points to it.
 - **Lightning pages are activated for desktop only** (LAMS-015). Phone falls back to the page layouts, which carry the same sections but no visibility rules.
+- **Seed data is loaded in `Lams`** (LAMS-016): 4 products, 21 checklist rows, 7 borrower Accounts and Contacts. Reload = delete the demo Accounts and products first; both loads refuse to run twice.
+- **Import tree is not all-or-nothing across plan steps** (LAMS-016). A second borrower load inserted 7 Accounts and then failed on the Contacts (PAN duplicate rule). `load-borrowers.ps1` now checks the PANs first. Remember this for any multi-step plan.
+- **The PAN duplicate rule fires before the unique index** (LAMS-016): the API error is `DUPLICATES_DETECTED` with our message, not `DUPLICATE_VALUE`. Partner API code (LAMS-069) must handle both.

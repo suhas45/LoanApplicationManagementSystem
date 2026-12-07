@@ -1,0 +1,130 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON1"
+      },
+      "AccountId": "@ACC1",
+      "FirstName": "Aarav",
+      "LastName": "Sharma",
+      "Birthdate": "1990-04-12",
+      "Email": "aarav.sharma@example.com",
+      "MobilePhone": "+919000000001",
+      "PAN__c": "AAAPS1001A",
+      "Employment_Type__c": "Salaried",
+      "Monthly_Income__c": 80000,
+      "Existing_EMI__c": 0,
+      "Preferred_Language__c": "English",
+      "KYC_Status__c": "Pending"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON2"
+      },
+      "AccountId": "@ACC2",
+      "FirstName": "Priya",
+      "LastName": "Nair",
+      "Birthdate": "1985-09-30",
+      "Email": "priya.nair@example.com",
+      "MobilePhone": "+919000000002",
+      "PAN__c": "AAAPN1002B",
+      "Employment_Type__c": "Salaried",
+      "Monthly_Income__c": 150000,
+      "Existing_EMI__c": 10000,
+      "Preferred_Language__c": "Hindi",
+      "KYC_Status__c": "Pending"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON3"
+      },
+      "AccountId": "@ACC3",
+      "FirstName": "Rohan",
+      "LastName": "Mehta",
+      "Birthdate": "1992-01-15",
+      "Email": "rohan.mehta@example.com",
+      "MobilePhone": "+919000000003",
+      "PAN__c": "AAAPM1003C",
+      "Employment_Type__c": "Salaried",
+      "Monthly_Income__c": 60000,
+      "Existing_EMI__c": 5000,
+      "Preferred_Language__c": "English",
+      "KYC_Status__c": "Pending"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON4"
+      },
+      "AccountId": "@ACC4",
+      "FirstName": "Kavya",
+      "LastName": "Iyer",
+      "Birthdate": "1980-06-05",
+      "Email": "kavya.iyer@example.com",
+      "MobilePhone": "+919000000004",
+      "PAN__c": "AAAPI1004D",
+      "Employment_Type__c": "Business",
+      "Monthly_Income__c": 200000,
+      "Existing_EMI__c": 15000,
+      "Preferred_Language__c": "English",
+      "KYC_Status__c": "Pending"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON5"
+      },
+      "AccountId": "@ACC5",
+      "FirstName": "Arjun",
+      "LastName": "Rao",
+      "Birthdate": "1988-11-20",
+      "Email": "arjun.rao@example.com",
+      "MobilePhone": "+919000000005",
+      "PAN__c": "AAAPR1007G",
+      "Employment_Type__c": "Salaried",
+      "Monthly_Income__c": 55000,
+      "Existing_EMI__c": 0,
+      "Preferred_Language__c": "English",
+      "KYC_Status__c": "Pending"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON6"
+      },
+      "AccountId": "@ACC6",
+      "FirstName": "Neha",
+      "LastName": "Gupta",
+      "Birthdate": "1993-03-08",
+      "Email": "neha.gupta@example.com",
+      "MobilePhone": "+919000000006",
+      "PAN__c": "AAAPG1008F",
+      "Employment_Type__c": "Self-Employed",
+      "Monthly_Income__c": 45000,
+      "Existing_EMI__c": 3000,
+      "Preferred_Language__c": "English",
+      "KYC_Status__c": "Pending"
+    },
+    {
+      "attributes": {
+        "type": "Contact",
+        "referenceId": "CON7"
+      },
+      "AccountId": "@ACC7",
+      "FirstName": "Vikram",
+      "LastName": "Singh",
+      "Birthdate": "1987-07-25",
+      "Email": "vikram.singh@example.com",
+      "MobilePhone": "+919000000007",
+      "PAN__c": "AAAPS1009E",
+      "Employment_Type__c": "Salaried",
+      "Monthly_Income__c": 70000,
+      "Existing_EMI__c": 0,
+      "Preferred_Language__c": "English",
+      "KYC_Status__c": "Pending"
+    }
+  ]
+}

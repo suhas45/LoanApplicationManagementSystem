@@ -1,0 +1,60 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC1"
+      },
+      "RecordTypeId": "RT_INDIVIDUAL_BORROWER",
+      "Name": "Aarav Sharma"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC2"
+      },
+      "RecordTypeId": "RT_INDIVIDUAL_BORROWER",
+      "Name": "Priya Nair"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC3"
+      },
+      "RecordTypeId": "RT_INDIVIDUAL_BORROWER",
+      "Name": "Rohan Mehta"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC4"
+      },
+      "RecordTypeId": "RT_BUSINESS_BORROWER",
+      "Name": "Iyer Traders"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC5"
+      },
+      "RecordTypeId": "RT_INDIVIDUAL_BORROWER",
+      "Name": "Arjun Rao"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC6"
+      },
+      "RecordTypeId": "RT_INDIVIDUAL_BORROWER",
+      "Name": "Neha Gupta"
+    },
+    {
+      "attributes": {
+        "type": "Account",
+        "referenceId": "ACC7"
+      },
+      "RecordTypeId": "RT_INDIVIDUAL_BORROWER",
+      "Name": "Vikram Singh"
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Loan_Product__c",
+        "referenceId": "PL"
+      },
+      "Name": "Personal Loan",
+      "Product_Code__c": "PL",
+      "Min_Amount__c": 50000,
+      "Max_Amount__c": 1000000,
+      "Min_Tenure__c": 12,
+      "Max_Tenure__c": 60,
+      "Interest_Rate__c": 14,
+      "Min_Credit_Score__c": 700,
+      "Min_Monthly_Income__c": 25000,
+      "Max_EMI_To_Income__c": 50,
+      "Max_Age_At_Maturity__c": 60,
+      "Processing_Fee__c": 2,
+      "Late_Fee__c": 2,
+      "Grace_Days__c": 5,
+      "Requires_Field_Verification__c": false,
+      "Auto_Approve_Eligible__c": true,
+      "Record_Type_Name__c": "Personal",
+      "Active__c": true
+    },
+    {
+      "attributes": {
+        "type": "Loan_Product__c",
+        "referenceId": "HL"
+      },
+      "Name": "Home Loan",
+      "Product_Code__c": "HL",
+      "Min_Amount__c": 1000000,
+      "Max_Amount__c": 50000000,
+      "Min_Tenure__c": 60,
+      "Max_Tenure__c": 360,
+      "Interest_Rate__c": 9,
+      "Min_Credit_Score__c": 720,
+      "Min_Monthly_Income__c": 50000,
+      "Max_EMI_To_Income__c": 55,
+      "Max_LTV__c": 80,
+      "Max_Age_At_Maturity__c": 70,
+      "Processing_Fee__c": 0.5,
+      "Late_Fee__c": 2,
+      "Grace_Days__c": 5,
+      "Requires_Field_Verification__c": true,
+      "Auto_Approve_Eligible__c": false,
+      "Record_Type_Name__c": "Home",
+      "Active__c": true
+    },
+    {
+      "attributes": {
+        "type": "Loan_Product__c",
+        "referenceId": "AL"
+      },
+      "Name": "Auto Loan",
+      "Product_Code__c": "AL",
+      "Min_Amount__c": 100000,
+      "Max_Amount__c": 5000000,
+      "Min_Tenure__c": 12,
+      "Max_Tenure__c": 84,
+      "Interest_Rate__c": 11,
+      "Min_Credit_Score__c": 680,
+      "Min_Monthly_Income__c": 30000,
+      "Max_EMI_To_Income__c": 50,
+      "Max_LTV__c": 85,
+      "Max_Age_At_Maturity__c": 65,
+      "Processing_Fee__c": 1,
+      "Late_Fee__c": 2,
+      "Grace_Days__c": 5,
+      "Requires_Field_Verification__c": false,
+      "Auto_Approve_Eligible__c": false,
+      "Record_Type_Name__c": "Auto",
+      "Active__c": true
+    },
+    {
+      "attributes": {
+        "type": "Loan_Product__c",
+        "referenceId": "BL"
+      },
+      "Name": "Small-Business Loan",
+      "Product_Code__c": "BL",
+      "Min_Amount__c": 200000,
+      "Max_Amount__c": 10000000,
+      "Min_Tenure__c": 12,
+      "Max_Tenure__c": 60,
+      "Interest_Rate__c": 15,
+      "Min_Credit_Score__c": 700,
+      "Min_Monthly_Income__c": 75000,
+      "Max_EMI_To_Income__c": 60,
+      "Max_Age_At_Maturity__c": 65,
+      "Processing_Fee__c": 2,
+      "Late_Fee__c": 2,
+      "Grace_Days__c": 5,
+      "Requires_Field_Verification__c": true,
+      "Auto_Approve_Eligible__c": false,
+      "Record_Type_Name__c": "Business",
+      "Active__c": true
+    }
+  ]
+}

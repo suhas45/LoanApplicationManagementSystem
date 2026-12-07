@@ -20,7 +20,7 @@ Any org can be loaded with the four products from §5, their document checklists
 | `data/borrowers-plan.json` | Plan: `Account` then `Contact` |
 | `data/Account.json` | 7 Accounts, one per borrower: 6 with record type Individual Borrower (Account Name = the person's full name) and 1 business Account *Iyer Traders* (record type Business Borrower) |
 | `data/Contact.json` | 7 Contacts, one per Account, `AccountId` = `@ACC1`, …; the borrower fields from LAMS-008 live here |
-| `scripts/load-borrowers.sh` (proposed) | Looks up the two Account record type Ids, writes copies of the files with the placeholders replaced, and runs the import (record type Ids differ per org, and import tree cannot look them up by name) |
+| `scripts/load-borrowers.ps1` (built as PowerShell: `sf` cannot be called from Git Bash on the Windows dev machine) | Looks up the two Account record type Ids, writes copies of the files with the placeholders replaced, and runs the import (record type Ids differ per org, and import tree cannot look them up by name) |
 
 **Products** (§5; percent values are written as whole numbers, so `14` means 14%)
 
@@ -158,7 +158,7 @@ Current CLI versions resolve `@` references between plan steps automatically; ol
    and delete those records before importing.
 2. Write the six files in `data/` and the load script.
 3. Load: `sf data import tree --plan data/products-plan.json --target-org Lams`
-4. Load borrowers: `bash scripts/load-borrowers.sh Lams`. The script runs `sf data query --query "SELECT Id, DeveloperName FROM RecordType WHERE SobjectType = 'Account' AND DeveloperName IN ('Individual_Borrower', 'Business_Borrower')" --json`, replaces the placeholders in copies under `data/.tmp/` (git-ignored), then runs `sf data import tree --plan data/.tmp/borrowers-plan.json --target-org Lams`.
+4. Load borrowers: `powershell -File scripts/load-borrowers.ps1 Lams`. It first stops if any demo PAN already exists (otherwise a second load leaves empty Accounts). The script runs `sf data query --query "SELECT Id, DeveloperName FROM RecordType WHERE SobjectType = 'Account' AND DeveloperName IN ('Individual_Borrower', 'Business_Borrower')" --json`, replaces the placeholders in copies under `data/.tmp/` (git-ignored), then runs `sf data import tree --plan data/.tmp/borrowers-plan.json --target-org Lams`.
 5. Check counts:
    `sf data query --query "SELECT Loan_Product__r.Product_Code__c code, COUNT(Id) n FROM Product_Document__c GROUP BY Loan_Product__r.Product_Code__c"`,
    `sf data query --query "SELECT COUNT() FROM Contact WHERE PAN__c != null"` (7) and

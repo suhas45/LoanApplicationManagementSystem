@@ -1,0 +1,193 @@
+{
+  "records": [
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD1"
+      },
+      "Loan_Product__c": "@PL",
+      "Document_Type__c": "PAN Card",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD2"
+      },
+      "Loan_Product__c": "@PL",
+      "Document_Type__c": "Address Proof",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD3"
+      },
+      "Loan_Product__c": "@PL",
+      "Document_Type__c": "Salary Slips",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD4"
+      },
+      "Loan_Product__c": "@PL",
+      "Document_Type__c": "Bank Statement",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD5"
+      },
+      "Loan_Product__c": "@PL",
+      "Document_Type__c": "ITR",
+      "Mandatory__c": false
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD6"
+      },
+      "Loan_Product__c": "@HL",
+      "Document_Type__c": "PAN Card",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD7"
+      },
+      "Loan_Product__c": "@HL",
+      "Document_Type__c": "Address Proof",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD8"
+      },
+      "Loan_Product__c": "@HL",
+      "Document_Type__c": "Salary Slips",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD9"
+      },
+      "Loan_Product__c": "@HL",
+      "Document_Type__c": "Bank Statement",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD10"
+      },
+      "Loan_Product__c": "@HL",
+      "Document_Type__c": "ITR",
+      "Mandatory__c": false
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD11"
+      },
+      "Loan_Product__c": "@HL",
+      "Document_Type__c": "Property Papers",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD12"
+      },
+      "Loan_Product__c": "@AL",
+      "Document_Type__c": "PAN Card",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD13"
+      },
+      "Loan_Product__c": "@AL",
+      "Document_Type__c": "Address Proof",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD14"
+      },
+      "Loan_Product__c": "@AL",
+      "Document_Type__c": "Salary Slips",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD15"
+      },
+      "Loan_Product__c": "@AL",
+      "Document_Type__c": "Bank Statement",
+      "Mandatory__c": false
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD16"
+      },
+      "Loan_Product__c": "@AL",
+      "Document_Type__c": "Vehicle Quotation",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD17"
+      },
+      "Loan_Product__c": "@BL",
+      "Document_Type__c": "PAN Card",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD18"
+      },
+      "Loan_Product__c": "@BL",
+      "Document_Type__c": "Address Proof",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD19"
+      },
+      "Loan_Product__c": "@BL",
+      "Document_Type__c": "Bank Statement",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD20"
+      },
+      "Loan_Product__c": "@BL",
+      "Document_Type__c": "ITR",
+      "Mandatory__c": true
+    },
+    {
+      "attributes": {
+        "type": "Product_Document__c",
+        "referenceId": "PD21"
+      },
+      "Loan_Product__c": "@BL",
+      "Document_Type__c": "GST Certificate",
+      "Mandatory__c": true
+    }
+  ]
+}
