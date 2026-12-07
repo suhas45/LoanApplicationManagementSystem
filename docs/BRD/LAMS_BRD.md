@@ -538,7 +538,7 @@ Change Data Capture is on for Loan\_\_c and Payment\_\_c.
 | Late\_Fee\_Waived\_\_c, Waiver\_Reason\_\_c | Checkbox, Text (**new**) | BR-51; waived fee is set to 0 and the reason kept |
 | Amount\_Paid\_\_c | Currency | Written only by allocation |
 | Principal\_Paid\_\_c | Formula | MIN(Principal\_Component, MAX(0, Amount\_Paid − Late\_Fee − Interest\_Component)) |
-| Balance\_Due\_\_c | Formula | EMI\_Amount + Late\_Fee − Amount\_Paid |
+| Balance\_Due\_\_c | Formula | EMI\_Amount + Late\_Fee − Amount\_Paid; 0 when Cancelled |
 | Status\_\_c | Picklist (**changed**) | Upcoming, Due, Partly Paid, Paid, Overdue, **Cancelled** (after full prepayment) |
 | Paid\_Date\_\_c | Date |  |
 
@@ -550,7 +550,7 @@ EMI = \frac{P \, r \, (1+r)^n}{(1+r)^n - 1}
 
 ### 10.7 Payment\_\_c (MD → loan)
 
-Amount\_\_c, Payment\_Date\_\_c, Mode\_\_c (Online, Auto-Debit, Bank Transfer, Cash), Reference\_\_c (Unique, External ID; blocks duplicates), Status\_\_c (Success, Failed, Reversed), Reversal\_Reason\_\_c (**new**). Only Status and Reversal\_Reason can change after insert.
+Amount\_\_c, Payment\_Date\_\_c, Mode\_\_c (Online, Auto-Debit, Bank Transfer, Cash), Reference\_\_c (Unique, External ID; blocks duplicates), Status\_\_c (Success default, Failed, Reversed), Reversal\_Reason\_\_c (**new**). Only Status and Reversal\_Reason can change after insert.
 
 ### 10.8 Case (record type Loan Service Request)
 

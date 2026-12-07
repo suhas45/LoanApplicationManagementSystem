@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Balance_Due__c</fullName>
+    <description>EMI + late fee - amount paid; 0 when Cancelled. Summed into Loan__c.Overdue_Amount__c for Overdue rows.</description>
+    <formula>IF(ISPICKVAL(Status__c, &quot;Cancelled&quot;), 0,
+  BLANKVALUE(EMI_Amount__c, 0) + BLANKVALUE(Late_Fee__c, 0) - BLANKVALUE(Amount_Paid__c, 0))</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <inlineHelpText>What is still owed on this instalment: EMI + late fee - amount paid. 0 for a cancelled row.</inlineHelpText>
+    <label>Balance Due</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

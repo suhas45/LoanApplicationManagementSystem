@@ -19,7 +19,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-010](010-application-document-c-roll-ups-docs-complete-c.md) · Application_Document__c, roll-ups, Docs_Complete__c · `M` — done 2026-12-07
 - [x] [LAMS-011](011-formulas-risk-grade-emi-emi-to-income-ltv.md) · Formulas: Risk_Grade, EMI, EMI_To_Income, LTV · `M` — done 2026-12-07 (AC-09 ₹8,979 checked)
 - [x] [LAMS-012](012-loan-c-with-application-key-c-encrypted-payout.md) · Loan__c with Application_Key__c, encrypted Payout_Account__c · `M` — done 2026-12-07
-- [ ] [LAMS-013](013-emi-instalment-c-payment-c-loan-roll-ups-and.md) · EMI_Instalment__c, Payment__c, loan roll-ups and formulas · `M`
+- [x] [LAMS-013](013-emi-instalment-c-payment-c-loan-roll-ups-and.md) · EMI_Instalment__c, Payment__c, loan roll-ups and formulas · `M` — done 2026-12-07
 - [ ] [LAMS-014](014-case-record-type-fields-integration-log-c-loan.md) · Case record type + fields, Integration_Log__c, Loan_Event__e, CDC · `M`
 - [ ] [LAMS-015](015-page-layouts-lightning-record-pages-dynamic.md) · Page layouts, Lightning record pages (Dynamic Forms), LAMS app, tabs · `L`
 - [ ] [LAMS-016](016-seed-data-plans-4-products-checklists-demo.md) · Seed data plans: 4 products, checklists, demo borrowers · `S`
@@ -51,3 +51,6 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Loan__c is Public Read/Write for now** (LAMS-012). LAMS-026 makes it Private and LAMS-054 adds the `Assigned_Officer` sharing reason.
 - **Loan__c.Interest_Rate__c is Percent(5,2), not the spec's (3,2)** (LAMS-012). (3,2) allows at most 9.99%. The spec file is corrected.
 - **The Contact layout is now in source** (LAMS-012, for the Loans related list). It still has no Loan Applications related list; LAMS-015 builds the real layouts.
+- **`EMI_Instalment__c.Late_Fee_Charges__c` is not built yet** (LAMS-013). BRD §10.6 lists it, but LAMS-059 adds it with the overdue batch that uses it.
+- **The worked example's late fee is 179.58; LAMS-059 rounds fees to Rs 1 (180)** (LAMS-013). The LAMS-013 check types the fee in, so it only proves the roll-up maths, not the fee rule.
+- **No tabs for EMI Instalment and Payment** (LAMS-013). They are reached through the Loan's related lists; reports cover the rest.

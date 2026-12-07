@@ -86,6 +86,37 @@
         <customLabel>true</customLabel>
         <detailHeading>true</detailHeading>
         <editHeading>true</editHeading>
+        <label>Repayment</label>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Total_Paid__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Principal_Repaid__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Outstanding_Principal__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <layoutColumns>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Overdue_Amount__c</field>
+            </layoutItems>
+            <layoutItems>
+                <behavior>Readonly</behavior>
+                <field>Next_Due_Date__c</field>
+            </layoutItems>
+        </layoutColumns>
+        <style>TwoColumnsTopToBottom</style>
+    </layoutSections>
+    <layoutSections>
+        <customLabel>true</customLabel>
+        <detailHeading>true</detailHeading>
+        <editHeading>true</editHeading>
         <label>Disbursement</label>
         <layoutColumns>
             <layoutItems>
@@ -156,8 +187,33 @@
         <detailHeading>false</detailHeading>
         <editHeading>false</editHeading>
         <layoutColumns/>
+        <layoutColumns/>
+        <layoutColumns/>
         <style>CustomLinks</style>
     </layoutSections>
+    <relatedLists>
+        <fields>Instalment_No__c</fields>
+        <fields>Due_Date__c</fields>
+        <fields>EMI_Amount__c</fields>
+        <fields>Principal_Component__c</fields>
+        <fields>Interest_Component__c</fields>
+        <fields>Late_Fee__c</fields>
+        <fields>Amount_Paid__c</fields>
+        <fields>Balance_Due__c</fields>
+        <fields>Status__c</fields>
+        <relatedList>EMI_Instalment__c.Loan__c</relatedList>
+        <sortField>Instalment_No__c</sortField>
+        <sortOrder>Asc</sortOrder>
+    </relatedLists>
+    <relatedLists>
+        <fields>NAME</fields>
+        <fields>Payment_Date__c</fields>
+        <fields>Amount__c</fields>
+        <fields>Mode__c</fields>
+        <fields>Reference__c</fields>
+        <fields>Status__c</fields>
+        <relatedList>Payment__c.Loan__c</relatedList>
+    </relatedLists>
     <relatedLists>
         <fields>TASK.SUBJECT</fields>
         <fields>TASK.WHO_NAME</fields>
