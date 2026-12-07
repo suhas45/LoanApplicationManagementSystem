@@ -27,14 +27,14 @@ There is **no `Active__c`** field. The BRD removed it so that each integration h
 | DeveloperName | Label | Named_Credential__c | Path__c (proposed) | Timeout_Ms__c (proposed) | Max_Retries__c (proposed) |
 | --- | --- | --- | --- | --- | --- |
 | Credit_Bureau | Credit Bureau | Credit_Bureau | /v1/credit-score | 10000 | 3 |
-| KYC | KYC | KYC_Service | /kyc/v1 | 20000 | 3 |
+| KYC | KYC | KYC_Service | /kyc (built: the mock server path from LAMS-006, not /kyc/v1) | 20000 | 3 |
 | Payout | Payout | Payout_Service | /v1/payouts | 15000 | 3 |
 | SMS | SMS | SMS_Gateway | /v1/messages | 5000 | 2 |
 | Core_Banking | Core Banking | Core_Banking | /v1/postings | 10000 | 5 |
 
 Use the paths you actually created on the mock server in LAMS-006. The Named Credential names come from BRD §16.
 
-**Mock_Response__c (proposed bodies):** keep them small and realistic.
+**Mock_Response__c (proposed bodies):** keep them small and realistic. **Built differently:** the records copy the *shape* of the LAMS-006 mock server success bodies (`mocks/*/success*`), with `MOCK-` references, so one parser handles both the mock server and the in-org fallback. The bodies below were the original proposal.
 
 | Record | Mock_Response__c |
 | --- | --- |

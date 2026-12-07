@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Endpoint path, timeout, retry limit and in-org mock body per outbound integration (BRD §10.11, BR-82). On/off and mock mode live only in LAMS_Settings__c. Secrets never go here (External Credentials, LAMS-040).</description>
+    <label>Integration Setting</label>
+    <pluralLabel>Integration Settings</pluralLabel>
+    <visibility>Public</visibility>
+</CustomObject>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Mock_Response__c</fullName>
+    <description>Body returned when the integration&apos;s mock switch in LAMS_Settings__c is on. Same shape as the mock server&apos;s success body. Read it with SOQL: getInstance()/getAll() return only the first 255 characters.</description>
+    <fieldManageability>DeveloperControlled</fieldManageability>
+    <label>Mock Response</label>
+    <length>32768</length>
+    <type>LongTextArea</type>
+    <visibleLines>5</visibleLines>
+</CustomField>

@@ -11,7 +11,7 @@
 Tick items here; the linked file says what to build.
 
 - [x] [LAMS-017](017-lams-settings-c-fields.md) · LAMS_Settings__c fields · `S` — done 2026-12-07
-- [ ] [LAMS-018](018-integration-setting-mdt-5-records.md) · Integration_Setting__mdt + 5 records · `S`
+- [x] [LAMS-018](018-integration-setting-mdt-5-records.md) · Integration_Setting__mdt + 5 records · `S` — done 2026-12-07
 - [ ] [LAMS-019](019-featuretoggle-class-tests.md) · FeatureToggle class + tests · `S`
 - [ ] [LAMS-020](020-post-deploy-script-that-sets-settings-defaults.md) · Post-deploy script that sets settings defaults · `S`
 - [ ] [LAMS-021](021-custom-labels-first-set-hindi-translations.md) · Custom labels (first set) + Hindi translations · `M`
@@ -31,3 +31,5 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Until LAMS-020 runs, Apex sees an empty settings row** (LAMS-017, checked). `getOrgDefaults()` returns Id null, every checkbox **false** (even fields whose default is true) and every number **null**. Field defaults only fill a row when one is created.
 - **"Missing row = off" is unsafe for the three `*_Mock_Mode__c` switches** (LAMS-017 → LAMS-019). For them, off means "call the real service". LAMS-019 should treat a missing row as mock mode **on** for these three (or refuse the callout), not just `value == true`.
 - **M02 is still open**: LAMS-015 waits for the hand checks and screenshots; the user deferred the M02 test pass until later milestones are in.
+- **Integration_Setting__mdt numbers are Decimals** (LAMS-018): `Timeout_Ms__c` reads as `10000.0`. Callout code (LAMS-039/040) must use `.intValue()` for `HttpRequest.setTimeout()` and retry counters.
+- **Mock_Response__c must be read with SOQL** (LAMS-018, checked): the KYC body is 292 characters; `getInstance()` returned 255.
