@@ -15,11 +15,11 @@ Tick items here; the linked file says what to build.
 
 ## Milestone exit checklist
 
-- [ ] All work items above ticked
-- [ ] Exit criteria demoed: Every validation rule has a negative test.
-- [ ] Coverage ≥ 90% for every Apex class added in this milestone
-- [ ] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
-- [ ] BRD updated if the design changed
+- [x] All work items above ticked
+- [x] Exit criteria demoed: Every validation rule has a negative test. (16 rules, each with a failing and a passing test; switching LA_Terms_Locked_After_Draft off made its test fail, LAMS-033)
+- [x] Coverage ≥ 90% for every Apex class added in this milestone (none: TestDataFactory and the two test classes are `@IsTest`; validation rules don't count toward coverage)
+- [x] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
+- [x] BRD updated if the design changed (no design change: row 9 of §13.1 split into two rules, as the LAMS-031 spec planned)
 
 ## Parking lot
 

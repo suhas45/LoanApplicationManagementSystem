@@ -12,6 +12,27 @@ One short entry per milestone (newest first): date, what works, what was learned
 ![screenshot](../BRD/images/…png)
 -->
 
+## M05 – Validation rules · 2026-12-08
+
+**Works:**
+- 16 active validation rules: 11 on Loan Application and 5 on Application Document, EMI Instalment and Payment.
+- They cover product limits, terms locked after submission, approved amount not above the request, documents before Under Review, score and result before approval, and override, decision, rejection and withdrawal reasons. On the child records: a reason for document rejections and late-fee waivers, only holders of LAMS_Waive_Late_Fee may waive, and payments are positive and can't be edited after save.
+- Every message is an exact copy of a LAMS-021 label and has a Hindi translation.
+- `TestDataFactory` started, with a failing and a passing test for every rule plus a 200-record bulk test (37/37; all local tests 72/72).
+
+**Learned:**
+- Rules fire on a change (`ISNEW`, `ISCHANGED`, `PRIORVALUE`), not on a state, so roll-up recalculations don't trip them.
+- `$Permission` puts a custom permission check inside a rule.
+- A rule can't use `$Label`, so tests assert the label text to catch drift.
+- Approval process field updates skip validation rules (LAMS-048 must plan for it).
+- Validation rules run inside the save, so a rolled-back script does see them, unlike criteria sharing.
+- Bulk tests catch per-record queries.
+- Update only the fields you change: re-saving a whole record that carries a non-reparentable master-detail field was refused in the tests.
+
+**Changed in the design:** Nothing. Row 9 of §13.1 became two rules, as the spec planned.
+
+_No screenshot: try a ₹40,000 Personal Loan application to see a rule's message under Amount._
+
 ## M04 – Security · 2026-12-08
 
 **Works:**
