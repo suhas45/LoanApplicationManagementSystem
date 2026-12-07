@@ -10,7 +10,7 @@
 
 Tick items here; the linked file says what to build.
 
-- [ ] [LAMS-022](022-role-hierarchy.md) · Role hierarchy · `S`
+- [x] [LAMS-022](022-role-hierarchy.md) · Role hierarchy · `S` — done 2026-12-07 (admin user holds Credit_Head)
 - [ ] [LAMS-023](023-profiles-lams-internal-user-lams-borrower.md) · Profiles: LAMS Internal User, LAMS Borrower, Integration · `M`
 - [ ] [LAMS-024](024-8-permission-sets-3-custom-permissions.md) · 8 permission sets + 3 custom permissions · `L`
 - [ ] [LAMS-025](025-permission-set-groups-muting-set.md) · Permission set groups + muting set · `S`
@@ -31,3 +31,6 @@ Tick items here; the linked file says what to build.
 ## Parking lot
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
+
+- **Role "Account owner access" levels are all `Edit` today** (LAMS-022). The retrieved role files have `caseAccessLevel`, `contactAccessLevel` and `opportunityAccessLevel` = Edit, the only value allowed while those OWDs are Public Read/Write. In LAMS-026, after making the OWDs Private: remove `contactAccessLevel` (Contact becomes Controlled by Parent) and set Case and Opportunity to the spec's defaults (None or Read). Then redeploy the roles and retrieve them again.
+- **The 18 sample roles from the Developer Edition** (CEO, CFO, …) are left in place. LAMS doesn't use them.
