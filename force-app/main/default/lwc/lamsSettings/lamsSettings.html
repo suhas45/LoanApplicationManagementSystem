@@ -1,0 +1,54 @@
+<template>
+    <lightning-card title={labels.title} icon-name="custom:custom19">
+        <lightning-button
+            slot="actions"
+            variant="brand"
+            label={labels.save}
+            disabled={saveDisabled}
+            onclick={handleSave}
+        ></lightning-button>
+
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={errorMessage}>
+                <p class="slds-text-color_error">{errorMessage}</p>
+            </template>
+
+            <template lwc:if={loaded}>
+                <h3 class="slds-text-heading_small slds-m-bottom_small">{labels.features}</h3>
+                <div class="slds-grid slds-wrap slds-gutters slds-m-bottom_medium">
+                    <template for:each={toggles} for:item="s">
+                        <div key={s.apiName} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-vertical_x-small">
+                            <lightning-input
+                                type="toggle"
+                                label={s.label}
+                                field-level-help={s.helpText}
+                                checked={s.value}
+                                data-name={s.apiName}
+                                onchange={handleToggle}
+                            ></lightning-input>
+                        </div>
+                    </template>
+                </div>
+
+                <h3 class="slds-text-heading_small slds-m-bottom_small">{labels.thresholds}</h3>
+                <div class="slds-grid slds-wrap slds-gutters">
+                    <template for:each={thresholds} for:item="s">
+                        <div key={s.apiName} class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2 slds-p-vertical_x-small">
+                            <lightning-input
+                                type="number"
+                                label={s.label}
+                                field-level-help={s.helpText}
+                                value={s.value}
+                                formatter={s.formatter}
+                                step={s.step}
+                                min="0"
+                                data-name={s.apiName}
+                                onchange={handleNumber}
+                            ></lightning-input>
+                        </div>
+                    </template>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+</template>

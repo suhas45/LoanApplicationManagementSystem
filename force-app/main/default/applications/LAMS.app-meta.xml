@@ -84,5 +84,6 @@
     <tabs>standard-Dashboard</tabs>
     <tabs>standard-Account</tabs>
     <tabs>standard-Contact</tabs>
+    <tabs>LAMS_Settings</tabs>
     <uiType>Lightning</uiType>
 </CustomApplication>

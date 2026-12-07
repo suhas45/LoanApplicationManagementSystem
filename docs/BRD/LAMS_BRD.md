@@ -639,7 +639,7 @@ The group labels end in "Group" (for example *LAMS Loan Officer Group*, API name
 
 **Custom permissions:** LAMS\_Override\_Credit\_Check (BR-15), LAMS\_Waive\_Late\_Fee (BR-51), LAMS\_Manage\_Settings (**new**, BR-74).
 
-**Editing settings (changed).** Editing hierarchy custom setting values normally needs a setup-level permission, which is too broad for a business user. The Credit Head edits toggles through a **lamsSettings** LWC; its Apex checks LAMS\_Manage\_Settings before updating the org default. Validate the exact permission needed in your org before build.
+**Editing settings (changed).** Editing hierarchy custom setting values normally needs a setup-level permission, which is too broad for a business user. The Credit Head edits toggles through a **lamsSettings** LWC; its Apex checks LAMS\_Manage\_Settings before updating the org default. **Validated in LAMS-030:** with *Restrict access to custom settings* on (Schema Settings, the default), Apex can't write a custom setting for a user without **Customize Application**, even in system mode. The custom permission gates the page and the read; saving also needs Customize Application. In the demo org the Credit Head is the admin, who has it. A non-admin Credit Head in production would need it too, or a different save path (B24).
 
 **Sharing**
 
@@ -653,7 +653,7 @@ The group labels end in "Group" (for example *LAMS Loan Officer Group*, API name
 
 **Field-level security:** PAN\_\_c, Monthly\_Income\_\_c, Credit\_Score\_\_c hidden from Operations (BR-71), and so are the derived Risk\_Grade\_\_c, EMI\_To\_Income\_\_c and Eligibility\_Notes\_\_c, because formulas ignore the FLS of the fields they read. Payout\_Account\_\_c is encrypted and masked (BR-72), readable only by LAMS\_Operations. Portal borrowers also don't see the internal working fields on their application (AI summary, decision comments, override reason, score source, eligibility result and date, partner and external reference, field verification status; LAMS-024).
 
-**Audit:** Field History Tracking on Application (Status, Amount, Approved\_Amount, Eligibility\_Result, Credit\_Score\_Source, Credit\_Score: old and new score on an override, LAMS-028) and Loan (Status, Disbursement\_Status, Assigned\_Officer); approval history; Integration\_Log\_\_c; Setup Audit Trail for setting changes.
+**Audit:** Field History Tracking on Application (Status, Amount, Approved\_Amount, Eligibility\_Result, Credit\_Score\_Source, Credit\_Score: old and new score on an override, LAMS-028) and Loan (Status, Disbursement\_Status, Assigned\_Officer); approval history; Integration\_Log\_\_c. Setting changes saved through the lamsSettings page do **not** appear in Setup Audit Trail (LAMS-030); the only trace is the settings row's Last Modified By and date (B25).
 
 ## 12. Configuration and feature toggles
 
@@ -1028,7 +1028,7 @@ Every Salesforce capability on your learning list maps to at least one business 
 | 14 | SMS | One @future per record breaks at 50 per transaction | One future call per 100 messages | §14 |
 | 15 | Callouts | Logging between callouts causes uncommitted-work errors | Buffer logs, insert after callouts | §14 |
 | 16 | Toggles | Per-user overrides silently ignored in Automated Process context; two switches per integration | Org defaults for system toggles; on/off only in the custom setting | §12, §10.11 |
-| 17 | Settings editing | Credit Head would need broad setup rights | lamsSettings LWC + LAMS\_Manage\_Settings | §11 |
+| 17 | Settings editing | Credit Head would need broad setup rights | lamsSettings LWC + LAMS\_Manage\_Settings. LAMS-030: the save still needs Customize Application (see B24) | §11 |
 | 18 | Integration access | Integration User could not see private loans to add payments | View All (read) on Loan; payment MD sharing Read Only | §11 |
 | 19 | OWD gaps | Case and Integration\_Log\_\_c not specified | Both Private | §11 |
 | 20 | Mocks | Mockoon on localhost is unreachable from Salesforce | Public mock or tunnel | §16 |
@@ -1071,6 +1071,8 @@ Writing the 93 work items exposed gaps in v2. Items marked *inline* were also fi
 | B21 | Callouts as Automated Process | Platform-event and CDC triggers run as Automated Process; set PlatformEventSubscriberConfig to the Integration User so they can use External Credentials. Queueables started by a portal borrower run as that borrower: grant principal access in the portal permission set or verify early | 040, 067 |
 | B22 | Team-level visibility (BR-62) | One Credit Manager role per team if more than one team exists; the demo uses one team and compares a Loan Officer with the Credit Manager | 022, 081 |
 | B23 | Audit retention (NFR-07) | Field history keeps 18–24 months; seven years needs Field Audit Trail or a scheduled export. Out of scope for the demo | 028 |
+| B24 | Saving settings needs Customize Application | With *Restrict access to custom settings* on, a custom setting can't be written from Apex by a user without Customize Application, even in system mode; definition access and View All Custom Settings don't help. LAMS_Manage_Settings gates the page; the save also needs Customize Application, which the demo Credit Head (the admin) has. Production options: give the Credit Head Customize Application, or save through a platform event handled by the Automated Process user. Decide before go-live | 030 |
+| B25 | Settings audit | Apex saves to LAMS_Settings__c don't appear in Setup Audit Trail, and custom settings have no field history. Only the row's Last Modified By and date remain. If an audit of each setting change is required (BR-74), log it to a record from LamsSettingsController | 030 |
 
 ### Automation and integrations
 
@@ -1111,7 +1113,7 @@ Writing the 93 work items exposed gaps in v2. Items marked *inline* were also fi
 ### Open risks to check early
 
 - Hindi rendering in Visualforce PDFs and Hindi replies from Agentforce (BR-54) are not guaranteed.
-- Setup Audit Trail may not record setting changes saved through Apex (LAMS-030 verifies this).
+- ~~Setup Audit Trail may not record setting changes saved through Apex~~ Confirmed in LAMS-030: it doesn't (B25).
 - Hindi texts drafted in the work items need a native speaker's review (dependency D4).
 
 

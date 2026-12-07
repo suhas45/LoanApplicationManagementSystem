@@ -18,7 +18,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-027](027-fls-pan-income-score-view-encrypted-data.md) · FLS (PAN, income, score), View Encrypted Data · `S` — done 2026-12-07 (LamsFieldSecurityTest 5/5; AC-14 login check in LAMS-029)
 - [x] [LAMS-028](028-field-history-tracking.md) · Field History Tracking · `S` — done 2026-12-07 (9 fields; history rows checked on committed test records)
 - [x] [LAMS-029](029-test-users-and-group-assignments.md) · Test users and group assignments · `S` — done 2026-12-07 (5 staff + 2 portal users; 44/44 per-user checks; UI login walk-through pending)
-- [ ] [LAMS-030](030-lamssettings-lwc-lamssettingscontroller-tests.md) · lamsSettings LWC + LamsSettingsController + tests · `M`
+- [x] [LAMS-030](030-lamssettings-lwc-lamssettingscontroller-tests.md) · lamsSettings LWC + LamsSettingsController + tests · `M` — done 2026-12-07 (9/9 tests, 97% coverage; save also needs Customize Application, BRD B24)
 
 ## Milestone exit checklist
 
@@ -52,3 +52,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Full Salesforce licences are now 4/4** (LAMS-029). No new full-licence user can be created, not even for a demo. Tests that insert `LAMS Internal User` users (LamsFieldSecurityTest) still passed after this, but later tests that need Lead or Case work should use `TestDataFactory.loanOfficer()` (LAMS-095) rather than insert a full-licence user.
 - **Temporary application LA-000048** (Approved, owned by Priya, "LAMS-029 login check - delete me") exists for the UI login walk-through. Delete it once the walk-through is done.
 - **UI login walk-through (LAMS-029, M04 exit):** turn on *Administrators Can Log in as Any User*, then log in as Priya, Anita, Rahul, Meera and Suresh and run the checks in the LAMS-029 learning note §5. This closes the pending checks of LAMS-026, 027 (AC-14) and 028.
+- **Saving settings needs Customize Application** (LAMS-030, BRD B24). With *Restrict access to custom settings* on, Apex can't write LAMS_Settings__c for a user without Customize Application, even in system mode. Tested and ruled out: Custom Setting Definition access (`customSettingAccesses`), View All Custom Settings, `without sharing`, and FLS on the setting fields (custom setting fields have no FLS; the rows are dropped silently on deploy). The demo Credit Head is the admin, so it works. Go-live decision: give the Credit Head Customize Application, or save through a platform event handled by the Automated Process user.
+- **Settings changes aren't in Setup Audit Trail** (LAMS-030, BRD B25). Only the row's Last Modified By and date remain. If BR-74 needs a per-change audit, log each save to a record from LamsSettingsController.
+- **lamsSettings UI check (LAMS-030):** as the admin, open the LAMS app → *LAMS Settings* tab: 13 toggles and 9 thresholds with help text; flip a toggle, Save, see the toast. Logged in as Anita or Suresh, the tab isn't there.
+- **Jest for lamsSettings not written** (LAMS-030, optional in the spec): `node_modules` isn't installed. Add it if the project takes on `npm install`.
