@@ -14,7 +14,7 @@ Tick items here; the linked file says what to build.
 
 - [x] [LAMS-094](094-account-record-types-individual-and-business-borrower.md) · Account record types Individual Borrower and Business Borrower (no Person Accounts) · `S` — done 2026-11-30
 - [x] [LAMS-007](007-loan-product-c-product-document-c.md) · Loan_Product__c + Product_Document__c · `M` — done 2026-11-30
-- [ ] [LAMS-008](008-contact-custom-fields-pan-duplicate-rule.md) · Contact custom fields + PAN Duplicate Rule · `S`
+- [x] [LAMS-008](008-contact-custom-fields-pan-duplicate-rule.md) · Contact custom fields + PAN Duplicate Rule · `S` — done 2026-12-07
 - [ ] [LAMS-009](009-loan-application-c-fields-4-record-types.md) · Loan_Application__c fields, 4 record types, picklists · `L`
 - [ ] [LAMS-010](010-application-document-c-roll-ups-docs-complete-c.md) · Application_Document__c, roll-ups, Docs_Complete__c · `M`
 - [ ] [LAMS-011](011-formulas-risk-grade-emi-emi-to-income-ltv.md) · Formulas: Risk_Grade, EMI, EMI_To_Income, LTV · `M`
@@ -40,3 +40,5 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **`Admin.profile-meta.xml` in source is partial** (LAMS-094): it holds only the Account record type visibilities and layout assignments. A profile deploy changes only the elements in the file. Never replace it with a full profile retrieve, which would pull in thousands of lines. LAMS-023 adds its profiles the same way.
 - ~~Two user-made records in the org: Account *Conscendo* and Case *interview*~~ deleted on request, 2026-11-30. The org now has no Accounts or Cases.
 - **Admin access to LAMS objects lives in the partial `Admin.profile-meta.xml`** (from LAMS-007). Fields deployed through the Metadata API get no FLS, so each new object item adds its optional fields there until the M04 permission sets exist (LAMS-024).
+- **`Standard_Contact_Duplicate_Rule` is in source** (LAMS-008), only to hold its sort order at 2 so the PAN rule runs first. Leave its behaviour alone; if a later item adds a Contact duplicate rule, give it sort order 3.
+- **Duplicate-rule alert and PAN-format messages are hardcoded text** (LAMS-008). Move them to custom labels in LAMS-021.
