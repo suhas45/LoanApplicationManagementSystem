@@ -18,11 +18,13 @@ Tick items here; the linked file says what to build.
 
 ## Milestone exit checklist
 
-- [ ] All work items above ticked
-- [ ] Exit criteria demoed: script runs; a toggle is readable from Apex and from a Flow.
-- [ ] Coverage ≥ 90% for every Apex class added in this milestone
-- [ ] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
-- [ ] BRD updated if the design changed
+- [x] All work items above ticked
+- [x] Exit criteria demoed: script runs; a toggle is readable from Apex and from a Flow. (LAMS-020: Apex `isAutoApproveEnabled() = false`; Flow probe returned "auto-approve off, offer validity 15 days")
+- [x] Coverage ≥ 90% for every Apex class added in this milestone (FeatureToggle 99%)
+- [x] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
+- [x] BRD updated if the design changed (§12: missing row means mock on; label naming)
+
+**Closed 2026-12-07.**
 
 ## Parking lot
 
