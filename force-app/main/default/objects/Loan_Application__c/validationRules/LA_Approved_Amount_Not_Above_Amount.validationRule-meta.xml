@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LA_Approved_Amount_Not_Above_Amount</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Approved_Amount_Too_High; BR-25</description>
+    <errorConditionFormula>AND(
+  NOT(ISBLANK(Approved_Amount__c)),
+  Approved_Amount__c &gt; Amount__c
+)</errorConditionFormula>
+    <errorDisplayField>Approved_Amount__c</errorDisplayField>
+    <errorMessage>Approved amount can&apos;t be more than the requested amount.</errorMessage>
+</ValidationRule>

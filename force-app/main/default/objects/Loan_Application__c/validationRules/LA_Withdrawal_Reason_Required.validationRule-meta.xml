@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LA_Withdrawal_Reason_Required</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Withdrawal_Reason_Required; BR-32</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status__c, &quot;Withdrawn&quot;),
+  OR(ISNEW(), ISCHANGED(Status__c)),
+  ISBLANK(Withdrawal_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Withdrawal_Reason__c</errorDisplayField>
+    <errorMessage>Enter a reason for withdrawing the application.</errorMessage>
+</ValidationRule>

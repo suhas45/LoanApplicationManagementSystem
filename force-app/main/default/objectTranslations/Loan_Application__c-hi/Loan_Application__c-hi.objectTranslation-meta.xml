@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomObjectTranslation xmlns="http://soap.sforce.com/2006/04/metadata">
+    <validationRules>
+        <errorMessage>राशि उत्पाद की न्यूनतम और अधिकतम सीमा के भीतर होनी चाहिए।</errorMessage>
+        <name>LA_Amount_Within_Product_Limits</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>क्रेडिट स्कोर और पात्रता परिणाम के बिना आवेदन स्वीकृत नहीं किया जा सकता।</errorMessage>
+        <name>LA_Approval_Needs_Score_And_Result</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>स्वीकृत राशि अनुरोधित राशि से अधिक नहीं हो सकती।</errorMessage>
+        <name>LA_Approved_Amount_Not_Above_Amount</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>Refer या Fail परिणाम वाले आवेदन को स्वीकृत करते समय निर्णय टिप्पणी दर्ज करें।</errorMessage>
+        <name>LA_Comments_For_Refer_Or_Fail</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>ऑफ़र स्वीकार होने के बाद राशि, अवधि और स्वीकृत राशि नहीं बदली जा सकती।</errorMessage>
+        <name>LA_Locked_After_Offer_Accepted</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>क्रेडिट स्कोर मैन्युअल रूप से दर्ज करने पर ओवरराइड का कारण दर्ज करें।</errorMessage>
+        <name>LA_Override_Reason_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>अस्वीकृति का कारण चुनें।</errorMessage>
+        <name>LA_Rejection_Reason_Required</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>अवधि उत्पाद की न्यूनतम और अधिकतम महीनों की सीमा के भीतर होनी चाहिए।</errorMessage>
+        <name>LA_Tenure_Within_Product_Limits</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>आवेदन जमा होने के बाद उत्पाद, राशि और अवधि नहीं बदली जा सकती।</errorMessage>
+        <name>LA_Terms_Locked_After_Draft</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>समीक्षा के लिए भेजने से पहले सभी अनिवार्य दस्तावेज़ों का सत्यापन होना चाहिए।</errorMessage>
+        <name>LA_Under_Review_Needs_Docs</name>
+    </validationRules>
+    <validationRules>
+        <errorMessage>आवेदन वापस लेने का कारण दर्ज करें।</errorMessage>
+        <name>LA_Withdrawal_Reason_Required</name>
+    </validationRules>
+</CustomObjectTranslation>

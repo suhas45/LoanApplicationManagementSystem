@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LA_Override_Reason_Required</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Override_Reason_Required; BR-15</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Credit_Score_Source__c, &quot;Manual Override&quot;),
+  ISBLANK(Override_Reason__c)
+)</errorConditionFormula>
+    <errorDisplayField>Override_Reason__c</errorDisplayField>
+    <errorMessage>Enter an override reason when the credit score is entered manually.</errorMessage>
+</ValidationRule>

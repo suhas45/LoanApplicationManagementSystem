@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LA_Tenure_Within_Product_Limits</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Tenure_Out_Of_Range; BR-03</description>
+    <errorConditionFormula>AND(
+  OR(ISNEW(), ISCHANGED(Tenure__c), ISCHANGED(Loan_Product__c)),
+  NOT(ISBLANK(Tenure__c)),
+  OR(Tenure__c &lt; Loan_Product__r.Min_Tenure__c,
+     Tenure__c &gt; Loan_Product__r.Max_Tenure__c)
+)</errorConditionFormula>
+    <errorDisplayField>Tenure__c</errorDisplayField>
+    <errorMessage>Tenure must be within the product&apos;s minimum and maximum months.</errorMessage>
+</ValidationRule>

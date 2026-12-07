@@ -9,7 +9,7 @@
 
 Tick items here; the linked file says what to build.
 
-- [ ] [LAMS-031](031-loan-application-c-rules-10.md) · Loan_Application__c rules (10) · `M`
+- [x] [LAMS-031](031-loan-application-c-rules-10.md) · Loan_Application__c rules (10) · `M` — done 2026-12-08 (11 rules, row 9 split; each checked in the org; Hindi messages)
 - [ ] [LAMS-032](032-application-document-c-emi-instalment-c-payment.md) · Application_Document__c, EMI_Instalment__c, Payment__c rules · `S`
 - [ ] [LAMS-033](033-negative-tests-for-every-rule.md) · Negative tests for every rule · `S`
 
@@ -24,3 +24,5 @@ Tick items here; the linked file says what to build.
 ## Parking lot
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
+
+- **Approval process field updates skip validation rules** (LAMS-031). Rules 6, 8 and 9a won't run when the Loan Approval process (LAMS-048) sets Status. LAMS-048 must make the approver fill Decision_Comments__c and Rejection_Reason__c first.

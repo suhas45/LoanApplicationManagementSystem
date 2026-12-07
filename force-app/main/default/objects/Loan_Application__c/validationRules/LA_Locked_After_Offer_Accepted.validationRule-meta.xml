@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LA_Locked_After_Offer_Accepted</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Offer_Accepted_Locked; BR-29</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  ISPICKVAL(Status__c, &quot;Offer Accepted&quot;),
+  OR(ISCHANGED(Amount__c), ISCHANGED(Tenure__c), ISCHANGED(Approved_Amount__c))
+)</errorConditionFormula>
+    <errorMessage>Amount, tenure and approved amount can&apos;t be changed after the offer is accepted.</errorMessage>
+</ValidationRule>

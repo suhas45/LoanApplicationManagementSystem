@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>LA_Under_Review_Needs_Docs</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Docs_Incomplete; BR-19</description>
+    <errorConditionFormula>AND(
+  ISPICKVAL(Status__c, &quot;Under Review&quot;),
+  OR(ISNEW(), ISCHANGED(Status__c)),
+  NOT(Docs_Complete__c)
+)</errorConditionFormula>
+    <errorMessage>All mandatory documents must be verified before the application can move to Under Review.</errorMessage>
+</ValidationRule>
