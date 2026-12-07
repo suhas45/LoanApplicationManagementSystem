@@ -620,7 +620,7 @@ Access starts closed (Private OWDs) and opens through role hierarchy, one criter
 | LAMS\_Policy\_Admin (**new**) | Custom permission LAMS\_Manage\_Settings; View All on Integration\_Log\_\_c; v2.2 adds create/edit Campaign (the user also needs the Marketing User checkbox) |
 | LAMS\_Operations | Edit Loan\_\_c; create Payment\_\_c; read Application; **View Encrypted Data** for Payout\_Account\_\_c |
 | LAMS\_Borrower\_Portal | Create/read own Application and Application Document; read own Loan, EMI, Payment; create Case |
-| LAMS\_Sales\_Access (**new** v2.3) | Lead create/edit, Convert Leads, Campaign read. Assigned directly to full-licence Loan Officers only |
+| LAMS\_Sales\_Access (**new** v2.3) | Lead create/edit, Convert Leads, Campaign read. Assigned directly to full-licence Loan Officers only. Convert Leads requires Account and Contact create/edit and Edit Tasks **in the same set** (not Opportunity), so the set repeats them (LAMS-024) |
 | LAMS\_Case\_Access (**new** v2.3) | Case create/read/edit for service requests. Assigned directly to full-licence Operations users (and the admin) |
 | LAMS\_Reports | Run reports and dashboards |
 | LAMS\_Agentforce\_User | Use the employee agent |
@@ -647,7 +647,7 @@ Access starts closed (Private OWDs) and opens through role hierarchy, one criter
 - Apex managed sharing: Loan\_\_c shared Read/Write with Assigned\_Officer\_\_c (reason Assigned\_Officer); the old share is removed on reassignment.
 - Portal sharing set: Loan\_Application\_\_c.Borrower\_\_c, Loan\_\_c.Borrower\_\_c and Case.ContactId = User.ContactId, plus the user's own Account (User.AccountId), which also covers its Contact (under Controlled by Parent a Contact cannot be a sharing-set target). Child records follow their parent.
 
-**Field-level security:** PAN\_\_c, Monthly\_Income\_\_c, Credit\_Score\_\_c hidden from Operations (BR-71). Payout\_Account\_\_c is encrypted and masked (BR-72).
+**Field-level security:** PAN\_\_c, Monthly\_Income\_\_c, Credit\_Score\_\_c hidden from Operations (BR-71), and so are the derived Risk\_Grade\_\_c, EMI\_To\_Income\_\_c and Eligibility\_Notes\_\_c, because formulas ignore the FLS of the fields they read. Payout\_Account\_\_c is encrypted and masked (BR-72), readable only by LAMS\_Operations. Portal borrowers also don't see the internal working fields on their application (AI summary, decision comments, override reason, score source, eligibility result and date, partner and external reference, field verification status; LAMS-024).
 
 **Audit:** Field History Tracking on Application (Status, Amount, Approved\_Amount, Eligibility\_Result, Credit\_Score\_Source) and Loan (Status, Disbursement\_Status, Assigned\_Officer); approval history; Integration\_Log\_\_c; Setup Audit Trail for setting changes.
 

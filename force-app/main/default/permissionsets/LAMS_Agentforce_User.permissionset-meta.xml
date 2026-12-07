@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Shell for the Agentforce pilot. Agent access and action classes are added in LAMS-086 (BR-75).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>LAMS Agentforce User</label>
+</PermissionSet>

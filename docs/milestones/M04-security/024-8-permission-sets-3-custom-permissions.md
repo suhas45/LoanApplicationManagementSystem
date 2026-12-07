@@ -22,7 +22,7 @@ Ten permission sets grant each job exactly the object, field and system access i
 
 | Object | LAMS_Loan_Officer | LAMS_Credit | LAMS_Policy_Admin | LAMS_Operations | LAMS_Borrower_Portal | LAMS_Integration |
 | --- | --- | --- | --- | --- | --- | --- |
-| Loan_Application__c | R C E | R E | – | R; E (p) for field verification | R C E (p: E for draft resume, offer response) | R C E |
+| Loan_Application__c | R C E | R E | – | R; E (p) for field verification | R C E (p: E for draft resume, offer response) | R C E + **VA** (BRD v2.1: GET status after reassignment) |
 | Application_Document__c | R C E | R | – | – | R C E (p) | – |
 | Loan_Product__c | R | R C E | – | R (p) | R (p) | R (p) |
 | Product_Document__c | R | R C E D (p) | – | – | R (p) | – |
@@ -41,8 +41,8 @@ Ten permission sets grant each job exactly the object, field and system access i
 
 | Permission set | Object access | System permissions | Also | Assigned to (LAMS-029) |
 | --- | --- | --- | --- | --- |
-| LAMS_Sales_Access | Lead R C E; Campaign R | **Convert Leads** | Tabs: Leads, Campaigns | Loan Officer 1 |
-| LAMS_Case_Access | Case R E (p: disputes for the Credit Head, service requests for Operations) | – | Tab: Cases; Case record type Loan Service Request | Operations Officer 1 and the admin (acting as Credit Head) |
+| LAMS_Sales_Access | Lead R C E; Campaign R; Account and Contact R C E (required by Convert Leads in the same set) | **Convert Leads**, Edit Tasks (required by Convert Leads) | Tabs: Leads, Campaigns | Loan Officer 1 |
+| LAMS_Case_Access | Case R C E (p: disputes for the Credit Head, service requests for Operations; C added in the build to match BRD §11) | – | Tab: Cases; Case record type Loan Service Request | Operations Officer 1 and the admin (acting as Credit Head) |
 
 Campaign create/edit stays in LAMS_Policy_Admin; it reaches only the admin, because the LAMS Credit Head group is assigned to no one else.
 

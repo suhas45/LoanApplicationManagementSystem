@@ -10,6 +10,8 @@ PAN, income and credit score are invisible to Operations on every page, list vie
 
 ## Build
 
+> **Built early in LAMS-024 (2026-12-07):** the FLS matrix below is already in the permission sets and checked by `scripts/apex/check-permission-sets.apex`. What remains here is the mask check, `LamsFieldSecurityTest` and the manual AC-14 run.
+
 **Field-level security matrix** (R read · E edit · – hidden). The profile `LAMS Internal User` hides all of these (LAMS-023), so this table is the complete list of who can see them.
 
 | Field | Loan_Officer | Credit | Operations | Borrower_Portal | Integration |
