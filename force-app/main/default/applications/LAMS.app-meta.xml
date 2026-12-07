@@ -86,4 +86,5 @@
     <tabs>standard-Contact</tabs>
     <tabs>LAMS_Settings</tabs>
     <uiType>Lightning</uiType>
+    <utilityBar>LAMS_UtilityBar</utilityBar>
 </CustomApplication>

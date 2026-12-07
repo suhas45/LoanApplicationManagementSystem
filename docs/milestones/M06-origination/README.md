@@ -12,7 +12,7 @@
 
 Tick items here; the linked file says what to build.
 
-- [ ] [LAMS-034](034-emicalculator-lwc-jest-tests.md) · emiCalculator LWC + Jest tests · `M`
+- [x] [LAMS-034](034-emicalculator-lwc-jest-tests.md) · emiCalculator LWC + Jest tests · `M` — done 2026-12-08 (Jest 17/17, EmiCalculatorController 100%, RunLocalTests 74/74)
 - [ ] [LAMS-035](035-new-loan-application-screen-flow.md) · New Loan Application screen flow · `L`
 - [ ] [LAMS-036](036-loaneventpublisher-tests.md) · LoanEventPublisher + tests · `S`
 - [ ] [LAMS-037](037-ownerassignmentservice-tests.md) · OwnerAssignmentService + tests · `M`
@@ -35,3 +35,8 @@ Tick items here; the linked file says what to build.
 ## Parking lot
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
+
+- **Utility bar label is a literal.** `LAMS_UtilityBar` item label "EMI Calculator" can't use `{!$Label…}` (deploy rejects expressions), so it isn't translated. The card title inside is translated.
+- **`rate` is a String flow property.** Flow screen properties have no decimal type; LAMS-035 must pass the product rate as text.
+- **Network-tab check is manual.** Jest proves no Apex call per keystroke; confirming in the browser's network tab is for the owner.
+- **Husky not activated.** `node_modules` was installed with `npm install --ignore-scripts`, so the `.husky/pre-commit` hook isn't wired up (kept minimal, no CI).

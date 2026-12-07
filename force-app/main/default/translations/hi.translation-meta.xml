@@ -1,6 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Translations xmlns="http://soap.sforce.com/2006/04/metadata">
     <customLabels>
+        <label>ऋण राशि</label>
+        <name>LAMS_EMI_Amount</name>
+    </customLabels>
+    <customLabels>
+        <label>मासिक EMI</label>
+        <name>LAMS_EMI_Monthly_EMI</name>
+    </customLabels>
+    <customLabels>
+        <label>राशि और अवधि उत्पाद की सीमा के भीतर होनी चाहिए।</label>
+        <name>LAMS_EMI_Out_Of_Range</name>
+    </customLabels>
+    <customLabels>
+        <label>ऋण उत्पाद</label>
+        <name>LAMS_EMI_Product</name>
+    </customLabels>
+    <customLabels>
+        <label>अवधि (महीने)</label>
+        <name>LAMS_EMI_Tenure_Months</name>
+    </customLabels>
+    <customLabels>
+        <label>EMI कैलकुलेटर</label>
+        <name>LAMS_EMI_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>कुल ब्याज</label>
+        <name>LAMS_EMI_Total_Interest</name>
+    </customLabels>
+    <customLabels>
+        <label>कुल देय राशि</label>
+        <name>LAMS_EMI_Total_Payable</name>
+    </customLabels>
+    <customLabels>
         <label>कुछ गलत हो गया। कृपया पुनः प्रयास करें या सहायता से संपर्क करें।</label>
         <name>LAMS_Error_Generic</name>
     </customLabels>

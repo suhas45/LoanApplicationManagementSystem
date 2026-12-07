@@ -794,6 +794,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>emiCalculator</componentName>
+                <identifier>c_emiCalculator</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>runtime_sales_activities:activityPanel</componentName>
                 <identifier>runtime_sales_activities_activityPanel</identifier>
             </componentInstance>

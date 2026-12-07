@@ -1,0 +1,85 @@
+<template>
+    <lightning-card title={labels.TITLE} icon-name="custom:custom17">
+        <div class="slds-p-horizontal_medium">
+            <template lwc:if={showProductPicker}>
+                <lightning-combobox
+                    data-id="product"
+                    label={labels.PRODUCT}
+                    value={selectedProductId}
+                    options={productOptions}
+                    onchange={handleProduct}
+                ></lightning-combobox>
+            </template>
+
+            <lightning-input
+                data-id="amount"
+                type="number"
+                label={labels.AMOUNT}
+                value={amount}
+                formatter="currency"
+                step="1"
+                min={minAmount}
+                max={maxAmount}
+                onchange={handleAmount}
+            ></lightning-input>
+            <template lwc:if={hasAmountBounds}>
+                <lightning-slider
+                    data-id="amountSlider"
+                    label={labels.AMOUNT}
+                    variant="label-hidden"
+                    value={amount}
+                    min={minAmount}
+                    max={maxAmount}
+                    step="1000"
+                    onchange={handleAmount}
+                ></lightning-slider>
+            </template>
+
+            <lightning-input
+                data-id="tenure"
+                type="number"
+                label={labels.TENURE}
+                value={tenure}
+                step="1"
+                min={minTenure}
+                max={maxTenure}
+                onchange={handleTenure}
+            ></lightning-input>
+            <template lwc:if={hasTenureBounds}>
+                <lightning-slider
+                    data-id="tenureSlider"
+                    label={labels.TENURE}
+                    variant="label-hidden"
+                    value={tenure}
+                    min={minTenure}
+                    max={maxTenure}
+                    step="1"
+                    onchange={handleTenure}
+                ></lightning-slider>
+            </template>
+
+            <template lwc:if={rangeMessage}>
+                <p data-id="range" class="slds-text-color_error slds-m-top_x-small">{rangeMessage}</p>
+            </template>
+
+            <div aria-live="polite" class="slds-m-top_medium">
+                <template lwc:if={hasResult}>
+                    <dl class="slds-list_horizontal slds-wrap">
+                        <dt class="slds-item_label slds-text-color_weak">{labels.MONTHLY_EMI}</dt>
+                        <dd class="slds-item_detail slds-text-heading_medium" data-id="emi">
+                            <lightning-formatted-number value={result.emi} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </dd>
+                        <dt class="slds-item_label slds-text-color_weak">{labels.TOTAL_INTEREST}</dt>
+                        <dd class="slds-item_detail" data-id="interest">
+                            <lightning-formatted-number value={result.interest} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </dd>
+                        <dt class="slds-item_label slds-text-color_weak">{labels.TOTAL_PAYABLE}</dt>
+                        <dd class="slds-item_detail" data-id="payable">
+                            <lightning-formatted-number value={result.payable} format-style="currency" currency-code="INR" maximum-fraction-digits="0"></lightning-formatted-number>
+                        </dd>
+                    </dl>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>

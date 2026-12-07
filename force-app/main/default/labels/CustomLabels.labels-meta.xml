@@ -1,6 +1,70 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>LAMS_EMI_Amount</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI amount input</shortDescription>
+        <value>Loan amount</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Monthly_EMI</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI result</shortDescription>
+        <value>Monthly EMI</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Out_Of_Range</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI bounds error</shortDescription>
+        <value>Amount and tenure must be within the product&apos;s limits.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Product</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI product picker</shortDescription>
+        <value>Loan product</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Tenure_Months</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI tenure input</shortDescription>
+        <value>Tenure (months)</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Title</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI calculator title</shortDescription>
+        <value>EMI Calculator</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Total_Interest</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI total interest</shortDescription>
+        <value>Total interest</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_EMI_Total_Payable</fullName>
+        <categories>LAMS EMI</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>EMI total payable</shortDescription>
+        <value>Total payable</value>
+    </labels>
+    <labels>
         <fullName>LAMS_Error_Generic</fullName>
         <categories>LAMS Error</categories>
         <language>en_US</language>
