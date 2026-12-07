@@ -38,7 +38,7 @@ The root `README.md` replaces the Salesforce DX template. A reviewer can see wha
 | 2 | `git clone`, `npm install` |
 | 3 | `sf org login web --alias Lams --set-default` (already done for the author's org) |
 | 4 | `sf project deploy start --manifest manifest/package.xml` (or each build-step manifest in order; list them) |
-| 5 | Post-deploy settings: `sf apex run --file scripts/apex/<LAMS-020 script>` (use the actual file name) |
+| 5 | Post-deploy settings: `sf apex run --file scripts/apex/set-lams-settings-defaults.apex --target-org <alias>` (after every fresh deploy; safe to re-run) |
 | 6 | Seed data: `sf data import tree --plan <LAMS-016 products plan>`, then the LAMS-016 borrower load script (it fills in the Account record type Ids before running import tree) |
 | 7 | Users and permission set group assignments (LAMS-029) |
 | 8 | Fill External Credentials with the mock credentials; mock URLs from LAMS-006 |

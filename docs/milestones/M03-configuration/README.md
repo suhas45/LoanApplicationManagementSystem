@@ -13,7 +13,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-017](017-lams-settings-c-fields.md) · LAMS_Settings__c fields · `S` — done 2026-12-07
 - [x] [LAMS-018](018-integration-setting-mdt-5-records.md) · Integration_Setting__mdt + 5 records · `S` — done 2026-12-07
 - [x] [LAMS-019](019-featuretoggle-class-tests.md) · FeatureToggle class + tests · `S` — done 2026-12-07 (coverage 99%)
-- [ ] [LAMS-020](020-post-deploy-script-that-sets-settings-defaults.md) · Post-deploy script that sets settings defaults · `S`
+- [x] [LAMS-020](020-post-deploy-script-that-sets-settings-defaults.md) · Post-deploy script that sets settings defaults · `S` — done 2026-12-07 (toggle read from Apex and a Flow)
 - [ ] [LAMS-021](021-custom-labels-first-set-hindi-translations.md) · Custom labels (first set) + Hindi translations · `M`
 
 ## Milestone exit checklist
@@ -28,10 +28,11 @@ Tick items here; the linked file says what to build.
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
 
-- **Until LAMS-020 runs, Apex sees an empty settings row** (LAMS-017, checked). `getOrgDefaults()` returns Id null, every checkbox **false** (even fields whose default is true) and every number **null**. Field defaults only fill a row when one is created.
+- **Until LAMS-020 runs, Apex sees an empty settings row** (Lams now has its row, created by LAMS-020) (LAMS-017, checked). `getOrgDefaults()` returns Id null, every checkbox **false** (even fields whose default is true) and every number **null**. Field defaults only fill a row when one is created.
 - ~~**"Missing row = off" is unsafe for the three `*_Mock_Mode__c` switches**~~ Fixed in LAMS-019: missing row = mock on (BRD §12 updated). (LAMS-017 → LAMS-019). For them, off means "call the real service". LAMS-019 should treat a missing row as mock mode **on** for these three (or refuse the callout), not just `value == true`.
 - **M02 is still open**: LAMS-015 waits for the hand checks and screenshots; the user deferred the M02 test pass until later milestones are in.
 - **Integration_Setting__mdt numbers are Decimals** (LAMS-018): `Timeout_Ms__c` reads as `10000.0`. Callout code (LAMS-039/040) must use `.intValue()` for `HttpRequest.setTimeout()` and retry counters.
 - **Mock_Response__c must be read with SOQL** (LAMS-018, checked): the KYC body is 292 characters; `getInstance()` returned 255.
 - **`LAMS_Error_Settings_Missing` label created in LAMS-019** (spec allowed it). LAMS-021 adds the Hindi translation and the other labels to the same `CustomLabels.labels-meta.xml`.
 - **Inserting a settings row applies the field defaults** (LAMS-019, a test tripped on it): a test that needs blank thresholds must clear them with an update after the insert.
+- **Deleting a Flow from the CLI** (LAMS-020 probe): `sf project delete source` fails with "insufficient access rights on cross-reference id", even after deactivating. What worked: set `activeVersionNumber` 0 on the FlowDefinition, then `sf data delete record --use-tooling-api --sobject Flow --record-id 301…`.
