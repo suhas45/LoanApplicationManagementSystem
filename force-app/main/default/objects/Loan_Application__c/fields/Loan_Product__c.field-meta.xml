@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Loan_Product__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <description>The product applied for. Only active products can be chosen.</description>
+    <label>Loan Product</label>
+    <lookupFilter>
+        <active>true</active>
+        <errorMessage>Choose an active loan product.</errorMessage>
+        <filterItems>
+            <field>Loan_Product__c.Active__c</field>
+            <operation>equals</operation>
+            <value>True</value>
+        </filterItems>
+        <isOptional>false</isOptional>
+    </lookupFilter>
+    <referenceTo>Loan_Product__c</referenceTo>
+    <relationshipLabel>Loan Applications</relationshipLabel>
+    <relationshipName>Loan_Applications</relationshipName>
+    <required>true</required>
+    <trackHistory>false</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

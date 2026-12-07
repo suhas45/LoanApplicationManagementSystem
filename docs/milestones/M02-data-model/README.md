@@ -15,7 +15,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-094](094-account-record-types-individual-and-business-borrower.md) · Account record types Individual Borrower and Business Borrower (no Person Accounts) · `S` — done 2026-11-30
 - [x] [LAMS-007](007-loan-product-c-product-document-c.md) · Loan_Product__c + Product_Document__c · `M` — done 2026-11-30
 - [x] [LAMS-008](008-contact-custom-fields-pan-duplicate-rule.md) · Contact custom fields + PAN Duplicate Rule · `S` — done 2026-12-07
-- [ ] [LAMS-009](009-loan-application-c-fields-4-record-types.md) · Loan_Application__c fields, 4 record types, picklists · `L`
+- [x] [LAMS-009](009-loan-application-c-fields-4-record-types.md) · Loan_Application__c fields, 4 record types, picklists · `L` — done 2026-12-07
 - [ ] [LAMS-010](010-application-document-c-roll-ups-docs-complete-c.md) · Application_Document__c, roll-ups, Docs_Complete__c · `M`
 - [ ] [LAMS-011](011-formulas-risk-grade-emi-emi-to-income-ltv.md) · Formulas: Risk_Grade, EMI, EMI_To_Income, LTV · `M`
 - [ ] [LAMS-012](012-loan-c-with-application-key-c-encrypted-payout.md) · Loan__c with Application_Key__c, encrypted Payout_Account__c · `M`
@@ -42,3 +42,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Admin access to LAMS objects lives in the partial `Admin.profile-meta.xml`** (from LAMS-007). Fields deployed through the Metadata API get no FLS, so each new object item adds its optional fields there until the M04 permission sets exist (LAMS-024).
 - **`Standard_Contact_Duplicate_Rule` is in source** (LAMS-008), only to hold its sort order at 2 so the PAN rule runs first. Leave its behaviour alone; if a later item adds a Contact duplicate rule, give it sort order 3.
 - **Duplicate-rule alert and PAN-format messages are hardcoded text** (LAMS-008). Move them to custom labels in LAMS-021.
+- **Picklist defaults don't apply to a plain `new Loan_Application__c()` in Apex** (LAMS-009). Status Draft and Channel Branch load only in the UI or with `SObjectType.newSObject(recordTypeId, true)`. Flows and Apex that create applications (LAMS-035, LAMS-069) must set Status and Channel themselves.
+- **Purpose per record type is a UI filter only** (LAMS-009). The API can save a Home purpose on a Personal application. Add a validation rule in M05 if the partner API (LAMS-069) should be held to it.
+- **The temporary all-fields layout `Loan Application Layout`** is assigned to all four record types (LAMS-009). LAMS-015 replaces it with per-record-type layouts and Dynamic Forms.
+- **Hardcoded message** "Choose an active loan product." on the product lookup filter (LAMS-009). Custom labels can't be used in lookup filter messages, so keep it short and plain.
