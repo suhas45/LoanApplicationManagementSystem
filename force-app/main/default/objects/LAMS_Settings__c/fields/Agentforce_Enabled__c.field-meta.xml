@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Agentforce_Enabled__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>AI assistants on for this user (pilot) (BR-75). User or profile rows allowed (pilot).</description>
+    <inlineHelpText>AI assistants on for this user (pilot) (BR-75)</inlineHelpText>
+    <label>Agentforce Enabled</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

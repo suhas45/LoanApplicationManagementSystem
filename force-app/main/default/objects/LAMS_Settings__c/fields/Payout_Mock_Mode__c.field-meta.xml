@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Payout_Mock_Mode__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Payout service returns a mock response (BR-69). Set at the org default only.</description>
+    <inlineHelpText>Payout service returns a mock response (BR-69)</inlineHelpText>
+    <label>Payout Mock Mode</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

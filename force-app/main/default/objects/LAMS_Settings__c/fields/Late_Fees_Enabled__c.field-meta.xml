@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Late_Fees_Enabled__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Nightly late fee after grace days (BR-48). Set at the org default only.</description>
+    <inlineHelpText>Nightly late fee after grace days (BR-48)</inlineHelpText>
+    <label>Late Fees Enabled</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

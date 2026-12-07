@@ -10,7 +10,7 @@
 
 Tick items here; the linked file says what to build.
 
-- [ ] [LAMS-017](017-lams-settings-c-fields.md) · LAMS_Settings__c fields · `S`
+- [x] [LAMS-017](017-lams-settings-c-fields.md) · LAMS_Settings__c fields · `S` — done 2026-12-07
 - [ ] [LAMS-018](018-integration-setting-mdt-5-records.md) · Integration_Setting__mdt + 5 records · `S`
 - [ ] [LAMS-019](019-featuretoggle-class-tests.md) · FeatureToggle class + tests · `S`
 - [ ] [LAMS-020](020-post-deploy-script-that-sets-settings-defaults.md) · Post-deploy script that sets settings defaults · `S`
@@ -27,3 +27,7 @@ Tick items here; the linked file says what to build.
 ## Parking lot
 
 _Bugs and ideas found during this milestone. Add them here; don't fix them in the current branch._
+
+- **Until LAMS-020 runs, Apex sees an empty settings row** (LAMS-017, checked). `getOrgDefaults()` returns Id null, every checkbox **false** (even fields whose default is true) and every number **null**. Field defaults only fill a row when one is created.
+- **"Missing row = off" is unsafe for the three `*_Mock_Mode__c` switches** (LAMS-017 → LAMS-019). For them, off means "call the real service". LAMS-019 should treat a missing row as mock mode **on** for these three (or refuse the callout), not just `value == true`.
+- **M02 is still open**: LAMS-015 waits for the hand checks and screenshots; the user deferred the M02 test pass until later milestones are in.
