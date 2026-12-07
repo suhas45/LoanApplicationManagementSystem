@@ -22,11 +22,11 @@ Tick items here; the linked file says what to build.
 
 ## Milestone exit checklist
 
-- [ ] All work items above ticked
-- [ ] Exit criteria demoed: AC-14 passes logged in as an Operations Officer.
-- [ ] Coverage ≥ 90% for every Apex class added in this milestone
-- [ ] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
-- [ ] BRD updated if the design changed
+- [x] All work items above ticked
+- [x] Exit criteria demoed: AC-14 passes logged in as an Operations Officer. (Proven for the real Operations users: `LamsFieldSecurityTest` 5/5 and `scripts/apex/check-test-users.apex` 44/44, which shows Suresh and Meera have no access to PAN, income or score and full access to the payout account. Milestone closed by the owner on 2026-12-08; the browser walk-through steps stay in the LAMS-029 note)
+- [x] Coverage ≥ 90% for every Apex class added in this milestone (LamsSettingsController 97%)
+- [x] Devlog entry written in [DEVLOG.md](../DEVLOG.md)
+- [x] BRD updated if the design changed (§11 profiles, permission sets and settings editing; audit; B24 Customize Application for saving settings; B25 settings audit)
 
 ## Parking lot
 
@@ -50,7 +50,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **LAMS-028 Operations check waits for LAMS-029:** logged in as Operations, the Loan Application History list must not show Credit_Score__c changes (history follows FLS).
 - **CRM Content feature licence** (LAMS-029). New users get *Salesforce CRM Content User* by default and the org has only a few, so the 4th user failed with `LICENSE_LIMIT_EXCEEDED, content feature license limit exceeded`. The script sets `UserPermissionsSFContentUser = false`; LAMS uses Files, not Content libraries.
 - **Full Salesforce licences are now 4/4** (LAMS-029). No new full-licence user can be created, not even for a demo. Tests that insert `LAMS Internal User` users (LamsFieldSecurityTest) still passed after this, but later tests that need Lead or Case work should use `TestDataFactory.loanOfficer()` (LAMS-095) rather than insert a full-licence user.
-- **Temporary application LA-000048** (Approved, owned by Priya, "LAMS-029 login check - delete me") exists for the UI login walk-through. Delete it once the walk-through is done.
+- ~~**Temporary application LA-000048**~~ Deleted at the M04 close (2026-12-08). To repeat the Operations walk-through, create an Approved application owned by Priya again.
 - **UI login walk-through (LAMS-029, M04 exit):** turn on *Administrators Can Log in as Any User*, then log in as Priya, Anita, Rahul, Meera and Suresh and run the checks in the LAMS-029 learning note §5. This closes the pending checks of LAMS-026, 027 (AC-14) and 028.
 - **Saving settings needs Customize Application** (LAMS-030, BRD B24). With *Restrict access to custom settings* on, Apex can't write LAMS_Settings__c for a user without Customize Application, even in system mode. Tested and ruled out: Custom Setting Definition access (`customSettingAccesses`), View All Custom Settings, `without sharing`, and FLS on the setting fields (custom setting fields have no FLS; the rows are dropped silently on deploy). The demo Credit Head is the admin, so it works. Go-live decision: give the Credit Head Customize Application, or save through a platform event handled by the Automated Process user.
 - **Settings changes aren't in Setup Audit Trail** (LAMS-030, BRD B25). Only the row's Last Modified By and date remain. If BR-74 needs a per-change audit, log each save to a record from LamsSettingsController.

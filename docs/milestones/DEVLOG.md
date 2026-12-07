@@ -12,6 +12,38 @@ One short entry per milestone (newest first): date, what works, what was learned
 ![screenshot](../BRD/images/…png)
 -->
 
+## M04 – Security · 2026-12-08
+
+**Works:**
+- Four roles (Credit Head → Credit Manager → Loan Officer; Credit Head → Operations Officer).
+- Three profiles, one per licence (LAMS Internal User, LAMS Internal Platform User, LAMS Borrower). They are kept thin; permission sets carry the access.
+- Ten permission sets and three custom permissions. Four permission set groups, with a muting set that takes product edit away from the Credit Manager.
+- Records are Private (applications, loans, accounts, leads, cases). A criteria rule shares Approved and Offer Accepted applications read-only with Operations, and an owner rule lets the Credit Head edit products.
+- Operations can't see PAN, income, credit score or the formula fields that reveal them. The payout account is encrypted, and only Operations see it in full.
+- Field history is on for 6 application fields and 3 loan fields.
+- Five staff users and two portal borrowers exist with their real licences, roles and groups, created by a script that is safe to re-run. 44/44 access checks pass for those real users.
+- The Credit Head edits feature switches and limits on the *LAMS Settings* tab (LamsSettingsController 97%, 26/26 LAMS tests).
+
+**Learned:**
+- Testing as the admin proves nothing about security.
+- `System.runAs` applies record sharing even in a `without sharing` class.
+- Criteria-rule shares are written only after commit, so neither Apex tests nor rolled-back scripts see them.
+- Changes to org-wide defaults are applied in the background: wait for them to finish before deploying roles and rules.
+- A group's permissions must be calculated in tests (`Test.calculatePermissionSetGroup`).
+- Describe answers for the running user, even in system-mode Apex.
+- Feature licences (CRM Content) can run out before user licences do.
+- With *Restrict access to custom settings* on, writing a custom setting from Apex needs Customize Application, even in system mode.
+
+**Changed in the design:**
+- Case and Lead moved into licence-bound sets (LAMS_Case_Access, LAMS_Sales_Access), assigned directly and never through a group.
+- Opportunity is Private (forced: it can't be more open than Account).
+- Group labels end in "Group".
+- Saving settings needs Customize Application (BRD B24).
+- Settings changes don't reach the Setup Audit Trail (B25).
+- History retention falls short of NFR-07's 7 years (B23).
+
+_No screenshot yet: the LAMS Settings tab (LAMS app) is the one to capture._
+
 ## M03 – Configuration · 2026-12-07
 
 **Works:** `LAMS_Settings__c` (hierarchy, 13 switches and 9 thresholds) has its org-default row, created by `scripts/apex/set-lams-settings-defaults.apex`. The script is safe to re-run and only fills blanks unless `RESET = true`. `FeatureToggle` is the only Apex reader (10 tests, 99% coverage). A toggle reads the same from Apex and from a Flow (`$Setup`). `Integration_Setting__mdt` holds the five endpoints with timeouts, retries and mock bodies. 26 custom labels have Hindi translations kept in source.
