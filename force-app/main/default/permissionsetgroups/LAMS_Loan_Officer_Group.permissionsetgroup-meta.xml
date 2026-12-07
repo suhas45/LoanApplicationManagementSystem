@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Loan Officer job: capture, documents, reports, Agentforce shell (BR-01, BR-17, BR-18).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>LAMS Loan Officer Group</label>
+    <permissionSets>LAMS_Agentforce_User</permissionSets>
+    <permissionSets>LAMS_Loan_Officer</permissionSets>
+    <permissionSets>LAMS_Reports</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

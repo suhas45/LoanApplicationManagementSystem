@@ -17,7 +17,7 @@ Each staff job is one permission set group, so a user gets one assignment instea
 | LAMS Credit Head | LAMS_Credit_Head_Group | LAMS_Credit, LAMS_Policy_Admin, LAMS_Reports, LAMS_Agentforce_User | – |
 | LAMS Operations | LAMS_Operations_Group | LAMS_Operations, LAMS_Reports | – |
 
-The `_Group` suffix keeps the group API names distinct from the permission sets they contain.
+The `_Group` suffix keeps the group API names distinct from the permission sets they contain. **Built (LAMS-025):** the labels also end in "Group" (*LAMS Loan Officer Group* …), because a group label can't equal a permission set label. The muting set also mutes Delete and Modify All on Loan_Product__c, which the platform requires before it can mute Edit.
 
 **Muting permission set `LAMS_Credit_Manager_Muting`** (lives inside LAMS Credit Manager):
 

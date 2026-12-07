@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Credit Head job: everything Credit has plus settings, integration logs and campaigns (BR-74).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>LAMS Credit Head Group</label>
+    <permissionSets>LAMS_Agentforce_User</permissionSets>
+    <permissionSets>LAMS_Credit</permissionSets>
+    <permissionSets>LAMS_Policy_Admin</permissionSets>
+    <permissionSets>LAMS_Reports</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

@@ -13,7 +13,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-022](022-role-hierarchy.md) · Role hierarchy · `S` — done 2026-12-07 (admin user holds Credit_Head)
 - [x] [LAMS-023](023-profiles-lams-internal-user-lams-borrower.md) · Profiles: LAMS Internal User, LAMS Borrower, Integration · `M` — done 2026-12-07 (3 profiles from source; Case moved to LAMS_Case_Access)
 - [x] [LAMS-024](024-8-permission-sets-3-custom-permissions.md) · 8 permission sets + 3 custom permissions · `L` — done 2026-12-07 (10 sets, 23/23 checks; LAMS-027 FLS matrix included)
-- [ ] [LAMS-025](025-permission-set-groups-muting-set.md) · Permission set groups + muting set · `S`
+- [x] [LAMS-025](025-permission-set-groups-muting-set.md) · Permission set groups + muting set · `S` — done 2026-12-07 (4 groups Updated; Credit Manager products Read only)
 - [ ] [LAMS-026](026-owds-criteria-sharing-rule.md) · OWDs + criteria sharing rule · `S`
 - [ ] [LAMS-027](027-fls-pan-income-score-view-encrypted-data.md) · FLS (PAN, income, score), View Encrypted Data · `S`
 - [ ] [LAMS-028](028-field-history-tracking.md) · Field History Tracking · `S`
@@ -40,3 +40,4 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **The LAMS-027 FLS matrix was built in LAMS-024**, because the 024 edit table already covered PAN, income and score. LAMS-027 still owns the mask check, `LamsFieldSecurityTest` and the AC-14 login test.
 - **Platform-licence assignability is untested** until LAMS-029 creates a Salesforce Platform user. The check script proves LAMS_Loan_Officer, LAMS_Credit and LAMS_Operations hold no Lead, Campaign, Case or Opportunity access. The real proof is assigning them in LAMS-029.
 - **LAMS_Integration has `ApiUserOnly`.** Never assign it to a person: they would lose UI login. It's for the Integration user only (LAMS-068).
+- **Group labels end in "Group"** (LAMS-025), for example *LAMS Loan Officer Group*. A group label can't equal a permission set label. Use the API names (`LAMS_Loan_Officer_Group` …) when assigning in LAMS-029.

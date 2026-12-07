@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PermissionSetGroup xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Operations job: disbursement, payments and servicing, plus reports (BR-40 to BR-45, BR-71, BR-72).</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>LAMS Operations Group</label>
+    <permissionSets>LAMS_Operations</permissionSets>
+    <permissionSets>LAMS_Reports</permissionSets>
+    <status>Updated</status>
+</PermissionSetGroup>

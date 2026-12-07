@@ -631,9 +631,11 @@ Access starts closed (Private OWDs) and opens through role hierarchy, one criter
 | Group | Contains |
 | --- | --- |
 | LAMS Loan Officer | LAMS\_Loan\_Officer, LAMS\_Reports, LAMS\_Agentforce\_User |
-| LAMS Credit Manager | LAMS\_Credit, LAMS\_Reports, LAMS\_Agentforce\_User + muting set removing edit on Loan\_Product\_\_c |
+| LAMS Credit Manager | LAMS\_Credit, LAMS\_Reports, LAMS\_Agentforce\_User + muting set removing create/edit on Loan\_Product\_\_c and create/edit/delete on Product\_Document\_\_c |
 | LAMS Credit Head | LAMS\_Credit, LAMS\_Policy\_Admin, LAMS\_Reports, LAMS\_Agentforce\_User |
 | LAMS Operations | LAMS\_Operations, LAMS\_Reports |
+
+The group labels end in "Group" (for example *LAMS Loan Officer Group*, API name LAMS\_Loan\_Officer\_Group), because a group can't share a label with a permission set (LAMS-025). Sales and Case access are never in a group (Appendix D6).
 
 **Custom permissions:** LAMS\_Override\_Credit\_Check (BR-15), LAMS\_Waive\_Late\_Fee (BR-51), LAMS\_Manage\_Settings (**new**, BR-74).
 
