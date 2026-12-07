@@ -653,7 +653,7 @@ The group labels end in "Group" (for example *LAMS Loan Officer Group*, API name
 
 **Field-level security:** PAN\_\_c, Monthly\_Income\_\_c, Credit\_Score\_\_c hidden from Operations (BR-71), and so are the derived Risk\_Grade\_\_c, EMI\_To\_Income\_\_c and Eligibility\_Notes\_\_c, because formulas ignore the FLS of the fields they read. Payout\_Account\_\_c is encrypted and masked (BR-72), readable only by LAMS\_Operations. Portal borrowers also don't see the internal working fields on their application (AI summary, decision comments, override reason, score source, eligibility result and date, partner and external reference, field verification status; LAMS-024).
 
-**Audit:** Field History Tracking on Application (Status, Amount, Approved\_Amount, Eligibility\_Result, Credit\_Score\_Source) and Loan (Status, Disbursement\_Status, Assigned\_Officer); approval history; Integration\_Log\_\_c; Setup Audit Trail for setting changes.
+**Audit:** Field History Tracking on Application (Status, Amount, Approved\_Amount, Eligibility\_Result, Credit\_Score\_Source, Credit\_Score: old and new score on an override, LAMS-028) and Loan (Status, Disbursement\_Status, Assigned\_Officer); approval history; Integration\_Log\_\_c; Setup Audit Trail for setting changes.
 
 ## 12. Configuration and feature toggles
 

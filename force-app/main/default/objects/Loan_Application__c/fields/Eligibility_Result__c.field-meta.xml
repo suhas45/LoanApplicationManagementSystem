@@ -4,7 +4,7 @@
     <description>Outcome of the eligibility rules (BR-11).</description>
     <label>Eligibility Result</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

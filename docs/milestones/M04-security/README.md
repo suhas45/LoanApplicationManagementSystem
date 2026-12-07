@@ -16,7 +16,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-025](025-permission-set-groups-muting-set.md) · Permission set groups + muting set · `S` — done 2026-12-07 (4 groups Updated; Credit Manager products Read only)
 - [x] [LAMS-026](026-owds-criteria-sharing-rule.md) · OWDs + criteria sharing rule · `S` — done 2026-12-07 (OWDs Private; both rules checked; user-level checks in LAMS-029)
 - [x] [LAMS-027](027-fls-pan-income-score-view-encrypted-data.md) · FLS (PAN, income, score), View Encrypted Data · `S` — done 2026-12-07 (LamsFieldSecurityTest 5/5; AC-14 login check in LAMS-029)
-- [ ] [LAMS-028](028-field-history-tracking.md) · Field History Tracking · `S`
+- [x] [LAMS-028](028-field-history-tracking.md) · Field History Tracking · `S` — done 2026-12-07 (9 fields; history rows checked on committed test records)
 - [ ] [LAMS-029](029-test-users-and-group-assignments.md) · Test users and group assignments · `S`
 - [ ] [LAMS-030](030-lamssettings-lwc-lamssettingscontroller-tests.md) · lamsSettings LWC + LamsSettingsController + tests · `M`
 
@@ -46,3 +46,5 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Criteria-rule shares appear only after commit** (LAMS-026). Anonymous Apex that inserted an Approved application and rolled back never saw the Operations share. **Confirmed in LAMS-027: the same happens inside an Apex test**, so criteria-rule access can't be asserted in Apex. Check it with `scripts/apex/check-sharing.apex` on committed data and by logging in.
 - **AC-14 login check is still open** (LAMS-027). Once LAMS-029 creates the Operations Officer, turn on *Administrators Can Log in as Any User*. Then check that PAN, Monthly Income and Credit Score are absent from the Contact and Application pages, list view columns, report builder and global search. Tick AC-14 then.
 - **`System.runAs` enforces record sharing even in a `without sharing` test class** (LAMS-027). Tests that read private records as another user need a share (owner, role or a manual `__Share` row) first.
+- **History retention gap vs NFR-07** (LAMS-028). Field history is kept 18 months in the UI and 24 months through the API. NFR-07 asks for 7 years, which needs Field Audit Trail (Shield) or an archive job. Decide the archive policy before go-live (LAMS-092 manual steps / BRD open point).
+- **LAMS-028 Operations check waits for LAMS-029:** logged in as Operations, the Loan Application History list must not show Credit_Score__c changes (history follows FLS).

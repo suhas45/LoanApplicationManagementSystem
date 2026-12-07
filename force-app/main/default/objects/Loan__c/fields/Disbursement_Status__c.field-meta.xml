@@ -4,7 +4,7 @@
     <description>Payout progress (BR-33, BR-34).</description>
     <label>Disbursement Status</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>

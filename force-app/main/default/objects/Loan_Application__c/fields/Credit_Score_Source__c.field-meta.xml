@@ -4,7 +4,7 @@
     <description>Bureau, or Manual Override when the bureau gave up (BR-15).</description>
     <label>Credit Score Source</label>
     <required>false</required>
-    <trackHistory>false</trackHistory>
+    <trackHistory>true</trackHistory>
     <trackTrending>false</trackTrending>
     <type>Picklist</type>
     <valueSet>
