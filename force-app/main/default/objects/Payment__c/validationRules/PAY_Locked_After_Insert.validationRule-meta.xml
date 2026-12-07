@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>PAY_Locked_After_Insert</fullName>
+    <active>true</active>
+    <description>Label: LAMS_VR_Payment_Locked; BR-45</description>
+    <errorConditionFormula>AND(
+  NOT(ISNEW()),
+  OR(
+    ISCHANGED(Amount__c),
+    ISCHANGED(Loan__c),
+    ISCHANGED(Reference__c),
+    ISCHANGED(Payment_Date__c),
+    ISCHANGED(Mode__c)
+  )
+)</errorConditionFormula>
+    <errorMessage>A payment&apos;s amount, loan, reference, date and mode can&apos;t be changed after it is saved. Reverse it instead.</errorMessage>
+</ValidationRule>
