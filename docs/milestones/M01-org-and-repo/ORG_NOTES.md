@@ -79,7 +79,7 @@ A Platform licence has no Lead, Campaign or Case access. The full user plan is i
 | 15 single emails a day | Email deliverability stays "System email only" until notifications are tested; Apex tests never send email; test in small batches to your own inbox |
 | **Data Cloud licensed but not provisioned** | Run Setup → *Data Cloud Setup* → *Get Started* well before M12 (provisioning can take an hour or more). If it fails, keep the Data Cloud toggle off and document the design in the README (BRD risk table) |
 | **Messaging: 10 conversations in total** | Test the Borrower Assistant in Agent Builder / preview first; use real portal Messaging conversations only for the final demo recording (LAMS-087, LAMS-093) |
-| CDC: 5 selected entities in Developer Edition | LAMS-014 selects only the entities the design needs (Loan__c, Loan_Application__c, Payment__c); stay at or under 5 |
+| CDC: 5 selected entities in Developer Edition | LAMS-014 selected **Loan__c and Payment__c: 2 of 5 used** (2026-12-07). Loan_Application__c is not selected; add it only if a subscriber needs it. Stay at or under 5 |
 | Agentforce request credits not visible via API | Check Setup → *Digital Wallet* before LAMS-085 and before each demo |
 
 ## 5. Manual steps

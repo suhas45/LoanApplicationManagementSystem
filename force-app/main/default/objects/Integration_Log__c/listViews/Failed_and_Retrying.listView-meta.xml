@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Failed_and_Retrying</fullName>
+    <columns>NAME</columns>
+    <columns>Integration__c</columns>
+    <columns>Status__c</columns>
+    <columns>HTTP_Status__c</columns>
+    <columns>Retry_Count__c</columns>
+    <columns>Next_Retry_At__c</columns>
+    <columns>CREATED_DATE</columns>
+    <filterScope>Everything</filterScope>
+    <filters>
+        <field>Status__c</field>
+        <operation>equals</operation>
+        <value>Failed,Retrying</value>
+    </filters>
+    <label>Failed and Retrying</label>
+</ListView>

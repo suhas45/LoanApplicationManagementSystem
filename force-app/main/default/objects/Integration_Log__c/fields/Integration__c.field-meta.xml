@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Integration__c</fullName>
+    <description>Which integration. The first five API names equal the Integration_Setting__mdt record names (LAMS-018).</description>
+    <label>Integration</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Picklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Credit_Bureau</fullName>
+                <default>false</default>
+                <label>Credit Bureau</label>
+            </value>
+            <value>
+                <fullName>KYC</fullName>
+                <default>false</default>
+                <label>KYC</label>
+            </value>
+            <value>
+                <fullName>Payout</fullName>
+                <default>false</default>
+                <label>Payout</label>
+            </value>
+            <value>
+                <fullName>SMS</fullName>
+                <default>false</default>
+                <label>SMS</label>
+            </value>
+            <value>
+                <fullName>Core_Banking</fullName>
+                <default>false</default>
+                <label>Core Banking</label>
+            </value>
+            <value>
+                <fullName>Partner_API</fullName>
+                <default>false</default>
+                <label>Partner API</label>
+            </value>
+            <value>
+                <fullName>Payment_Callback</fullName>
+                <default>false</default>
+                <label>Payment Callback</label>
+            </value>
+            <value>
+                <fullName>Loan_Status_SOAP</fullName>
+                <default>false</default>
+                <label>Loan Status SOAP</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+</CustomField>

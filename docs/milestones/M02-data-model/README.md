@@ -20,7 +20,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-011](011-formulas-risk-grade-emi-emi-to-income-ltv.md) · Formulas: Risk_Grade, EMI, EMI_To_Income, LTV · `M` — done 2026-12-07 (AC-09 ₹8,979 checked)
 - [x] [LAMS-012](012-loan-c-with-application-key-c-encrypted-payout.md) · Loan__c with Application_Key__c, encrypted Payout_Account__c · `M` — done 2026-12-07
 - [x] [LAMS-013](013-emi-instalment-c-payment-c-loan-roll-ups-and.md) · EMI_Instalment__c, Payment__c, loan roll-ups and formulas · `M` — done 2026-12-07
-- [ ] [LAMS-014](014-case-record-type-fields-integration-log-c-loan.md) · Case record type + fields, Integration_Log__c, Loan_Event__e, CDC · `M`
+- [x] [LAMS-014](014-case-record-type-fields-integration-log-c-loan.md) · Case record type + fields, Integration_Log__c, Loan_Event__e, CDC · `M` — done 2026-12-07
 - [ ] [LAMS-015](015-page-layouts-lightning-record-pages-dynamic.md) · Page layouts, Lightning record pages (Dynamic Forms), LAMS app, tabs · `L`
 - [ ] [LAMS-016](016-seed-data-plans-4-products-checklists-demo.md) · Seed data plans: 4 products, checklists, demo borrowers · `S`
 
@@ -54,3 +54,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **`EMI_Instalment__c.Late_Fee_Charges__c` is not built yet** (LAMS-013). BRD §10.6 lists it, but LAMS-059 adds it with the overdue batch that uses it.
 - **The worked example's late fee is 179.58; LAMS-059 rounds fees to Rs 1 (180)** (LAMS-013). The LAMS-013 check types the fee in, so it only proves the roll-up maths, not the fee rule.
 - **No tabs for EMI Instalment and Payment** (LAMS-013). They are reached through the Loan's related lists; reports cover the rest.
+- **The standard Case Layout carries the Loan Service Request fields for now** (LAMS-014). The record type uses it, and Request Type is optional there. LAMS-015 gives the record type its own layout with Request Type required.
+- **Case Origin now has Portal and Agent org-wide** (LAMS-014). Standard value sets are shared by every Case; the Loan Service Request record type shows only Portal, Agent and Phone.
+- **Loan_Event__e.Event_Type__c is free text** (LAMS-014). The seven values live in LoanEventPublisher (LAMS-036); nothing stops a typo, so publish only through that class.
+- **Apex `==` on strings ignores case** (LAMS-014). `'abc' == 'ABC'` is true. Use `.equals()` where case matters (the check script's label tripped on this).
