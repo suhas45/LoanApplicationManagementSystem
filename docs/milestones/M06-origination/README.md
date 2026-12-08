@@ -17,7 +17,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-036](036-loaneventpublisher-tests.md) · LoanEventPublisher + tests · `S` — done 2026-12-08 (9/9, 100% coverage; RunLocalTests 83/83)
 - [x] [LAMS-037](037-ownerassignmentservice-tests.md) · OwnerAssignmentService + tests · `M` — done 2026-12-08 (11/11, 100% coverage; RunLocalTests 94/94)
 - [x] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M` — done 2026-12-08 (8/8 flow tests incl. AC-06; RunLocalTests 102/102)
-- [ ] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M`
+- [x] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M` — done 2026-12-08 (10/10, 99% coverage; RunLocalTests 112/112)
 - [ ] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S`
 - [ ] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L`
 - [ ] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L`
