@@ -14,7 +14,7 @@ Tick items here; the linked file says what to build.
 
 - [x] [LAMS-034](034-emicalculator-lwc-jest-tests.md) · emiCalculator LWC + Jest tests · `M` — done 2026-12-08 (Jest 17/17, EmiCalculatorController 100%, RunLocalTests 74/74)
 - [x] [LAMS-035](035-new-loan-application-screen-flow.md) · New Loan Application screen flow · `L` — done 2026-12-08 (deployed and active; RunLocalTests 74/74; UI walk-through pending owner, see the learning note)
-- [ ] [LAMS-036](036-loaneventpublisher-tests.md) · LoanEventPublisher + tests · `S`
+- [x] [LAMS-036](036-loaneventpublisher-tests.md) · LoanEventPublisher + tests · `S` — done 2026-12-08 (9/9, 100% coverage; RunLocalTests 83/83)
 - [ ] [LAMS-037](037-ownerassignmentservice-tests.md) · OwnerAssignmentService + tests · `M`
 - [ ] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M`
 - [ ] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M`
