@@ -5,6 +5,14 @@
         <visible>true</visible>
     </applicationVisibilities>
     <description>Loan Officer: application capture and document verification (BR-01, BR-17, BR-18, BR-70).</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Credit_Bureau-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>KYC_Service-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>false</editable>
         <field>Application_Document__c.Mandatory__c</field>

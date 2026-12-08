@@ -13,6 +13,18 @@
         <name>LAMS_Waive_Late_Fee</name>
     </customPermissions>
     <description>Credit Manager and Credit Head: decisions, overrides, products and late-fee waivers (BR-15, BR-21 to BR-26, BR-51, BR-70).</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Credit_Bureau-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>KYC_Service-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>SMS_Gateway-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>false</editable>
         <field>Application_Document__c.Mandatory__c</field>

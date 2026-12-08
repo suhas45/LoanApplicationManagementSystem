@@ -18,7 +18,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-037](037-ownerassignmentservice-tests.md) · OwnerAssignmentService + tests · `M` — done 2026-12-08 (11/11, 100% coverage; RunLocalTests 94/94)
 - [x] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M` — done 2026-12-08 (8/8 flow tests incl. AC-06; RunLocalTests 102/102)
 - [x] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M` — done 2026-12-08 (10/10, 99% coverage; RunLocalTests 112/112)
-- [ ] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S`
+- [x] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S` — done 2026-12-08 (5 + 5 credentials; smoke test 5/5 reached the mocks; Login-As check pending owner)
 - [ ] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L`
 - [ ] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L`
 - [ ] [LAMS-043](043-eligibilityservice-pass-refer-fail-tests.md) · EligibilityService (Pass/Refer/Fail) + tests · `L`
@@ -46,3 +46,5 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Campaign__c on the Borrower screen** waits for LAMS-099 (spec, Campaign v2.2).
 - **Portal borrower loses sight of their application after submit until LAMS-077.** Application Submitted moves the owner to a Loan Officer; the sharing set (Borrower__c = User.ContactId) that keeps the borrower's access comes in LAMS-077. Until then New Loan Application's *Done* screen shows no application number for a portal borrower (its final Get Records runs with their sharing).
 - **OwnerAssignmentService now queries WITH SYSTEM_MODE** (found in LAMS-038: portal users can't see `User.UserRole`). Mention it in BRD §14 when the BRD is next revised.
+- **ApiKey values are not in source.** A new org needs the five Mock principals' ApiKey entered again (Setup → Named Credentials → External Credentials → Principals). Add to the README setup steps (LAMS-092).
+- **LAMS-040 Login-As check pending:** run the Credit_Bureau callout as Priya Sharma (Loan Officer).

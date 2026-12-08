@@ -5,6 +5,18 @@
         <visible>true</visible>
     </applicationVisibilities>
     <description>Operations Officer: disbursement, payments and servicing. No PAN, income or credit score (BR-71, BR-72, BR-40 to BR-45).</description>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Core_Banking-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>Payout_Service-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
+    <externalCredentialPrincipalAccesses>
+        <enabled>true</enabled>
+        <externalCredentialPrincipal>SMS_Gateway-Mock</externalCredentialPrincipal>
+    </externalCredentialPrincipalAccesses>
     <fieldPermissions>
         <editable>false</editable>
         <field>EMI_Instalment__c.Amount_Paid__c</field>
