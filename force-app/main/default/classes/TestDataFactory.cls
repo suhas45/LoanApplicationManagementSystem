@@ -109,6 +109,23 @@ public class TestDataFactory {
         return c;
     }
 
+    /** Inserted document checklist (Product_Document__c) for the product, as seeded for Personal Loan in LAMS-016: 4 mandatory, ITR optional. */
+    public static List<Product_Document__c> createChecklist(Loan_Product__c p) {
+        List<Product_Document__c> rows = new List<Product_Document__c>();
+        Map<String, Boolean> types = new Map<String, Boolean>{
+            'PAN Card' => true,
+            'Address Proof' => true,
+            'Salary Slips' => true,
+            'Bank Statement' => true,
+            'ITR' => false
+        };
+        for (String t : types.keySet()) {
+            rows.add(new Product_Document__c(Loan_Product__c = p.Id, Document_Type__c = t, Mandatory__c = types.get(t)));
+        }
+        insert rows;
+        return rows;
+    }
+
     /** Unsaved application with the record type that matches the product. */
     public static Loan_Application__c newApplication(Loan_Product__c p, Contact b, Decimal amount, Integer tenure, String status) {
         String rt = [SELECT Record_Type_Name__c FROM Loan_Product__c WHERE Id = :p.Id].Record_Type_Name__c;

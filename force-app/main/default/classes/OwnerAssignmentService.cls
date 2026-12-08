@@ -8,6 +8,10 @@
  * WITHOUT SHARING ON PURPOSE: balancing workload means counting every officer's records, not only the ones the running
  * user (a portal borrower, the Automated Process user) can see. The class only reads; it never writes records.
  *
+ * WITH SYSTEM_MODE on every query: when a portal borrower submits, this runs as that borrower, and external users
+ * can't see the User.UserRole relationship at all ("Didn't understand relationship 'UserRole'"), which `without sharing`
+ * doesn't change. System mode does. Found by the AC-06 test in LAMS-038.
+ *
  * No DML: it returns the user Id and the calling flow writes OwnerId / Assigned_Officer__c in its own update.
  * Two SOQL queries per mode, whatever the number of records. Ties go to the lowest User Id, so results are repeatable.
  */
@@ -80,6 +84,7 @@ public without sharing class OwnerAssignmentService {
             SELECT OwnerId owner, COUNT(Id) total
             FROM Loan_Application__c
             WHERE Status__c IN :OPEN_APPLICATION_STATUSES AND OwnerId IN :load.keySet()
+            WITH SYSTEM_MODE
             GROUP BY OwnerId
         ]) {
             load.put((Id) ar.get('owner'), (Integer) ar.get('total'));
@@ -95,6 +100,7 @@ public without sharing class OwnerAssignmentService {
             SELECT Assigned_Officer__c officer, COUNT(Id) total
             FROM Loan__c
             WHERE Status__c IN :OPEN_LOAN_STATUSES AND Assigned_Officer__c IN :load.keySet()
+            WITH SYSTEM_MODE
             GROUP BY Assigned_Officer__c
         ]) {
             load.put((Id) ar.get('officer'), (Integer) ar.get('total'));
@@ -107,7 +113,7 @@ public without sharing class OwnerAssignmentService {
     /** Active users in the role, lowest Id first (the tie-break). */
     private static List<User> candidates(String roleDeveloperName) {
         List<User> users = new List<User>();
-        for (User u : [SELECT Id FROM User WHERE IsActive = TRUE AND UserRole.DeveloperName = :roleDeveloperName ORDER BY Id]) {
+        for (User u : [SELECT Id FROM User WHERE IsActive = TRUE AND UserRole.DeveloperName = :roleDeveloperName WITH SYSTEM_MODE ORDER BY Id]) {
             if (candidatePool == null || candidatePool.contains(u.Id)) {
                 users.add(u);
             }

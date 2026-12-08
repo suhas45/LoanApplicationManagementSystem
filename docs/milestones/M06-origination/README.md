@@ -16,7 +16,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-035](035-new-loan-application-screen-flow.md) · New Loan Application screen flow · `L` — done 2026-12-08 (deployed and active; RunLocalTests 74/74; UI walk-through pending owner, see the learning note)
 - [x] [LAMS-036](036-loaneventpublisher-tests.md) · LoanEventPublisher + tests · `S` — done 2026-12-08 (9/9, 100% coverage; RunLocalTests 83/83)
 - [x] [LAMS-037](037-ownerassignmentservice-tests.md) · OwnerAssignmentService + tests · `M` — done 2026-12-08 (11/11, 100% coverage; RunLocalTests 94/94)
-- [ ] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M`
+- [x] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M` — done 2026-12-08 (8/8 flow tests incl. AC-06; RunLocalTests 102/102)
 - [ ] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M`
 - [ ] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S`
 - [ ] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L`
@@ -44,3 +44,5 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **Birthdate and Mobile optional in the flow.** Dynamic record fields can't be made required in a flow; only the field definition can. Eligibility needs Birthdate (age at maturity), so consider making it required elsewhere before LAMS-040.
 - **Resume Application and Apply tab labels are literal.** Quick action and tab labels aren't translated yet (no `quickActions` / `customTabs` entries in `hi.translation`).
 - **Campaign__c on the Borrower screen** waits for LAMS-099 (spec, Campaign v2.2).
+- **Portal borrower loses sight of their application after submit until LAMS-077.** Application Submitted moves the owner to a Loan Officer; the sharing set (Borrower__c = User.ContactId) that keeps the borrower's access comes in LAMS-077. Until then New Loan Application's *Done* screen shows no application number for a portal borrower (its final Get Records runs with their sharing).
+- **OwnerAssignmentService now queries WITH SYSTEM_MODE** (found in LAMS-038: portal users can't see `User.UserRole`). Mention it in BRD §14 when the BRD is next revised.
