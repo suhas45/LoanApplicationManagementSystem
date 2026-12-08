@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>LAMS-044: manual credit score with a reason (BR-15). Dynamic Actions: LAMS_Override_Credit_Check and source not Bureau. The flow checks the permission again.</description>
+    <flowDefinition>Override_Credit_Score</flowDefinition>
+    <label>Override Credit Score</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

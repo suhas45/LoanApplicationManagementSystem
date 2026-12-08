@@ -22,7 +22,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L` — done 2026-12-08 (13 + 1 flow tests, 94% coverage; live mock-off check pending)
 - [x] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L` — done 2026-12-08 (13 + 1 chain tests, 96% coverage; KycSoapClient hand-written in WSDL2Apex form; manual AC-04 demo pending)
 - [x] [LAMS-043](043-eligibilityservice-pass-refer-fail-tests.md) · EligibilityService (Pass/Refer/Fail) + tests · `L` — done 2026-12-08 (19 tests, 99% coverage)
-- [ ] [LAMS-044](044-override-credit-score-flow.md) · Override Credit Score flow · `S`
+- [x] [LAMS-044](044-override-credit-score-flow.md) · Override Credit Score flow · `S` — done 2026-12-08 (AC-05 test passes; button, screen validation and history checks are manual)
 
 ## Milestone exit checklist
 
@@ -58,3 +58,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **LAMS-042 spec proposed `docs/integrations/kyc/KycService.wsdl` and VERIFIED/REJECTED in capitals.** The existing LAMS-006 WSDL in `mocks/kyc/` and the mock's `Verified`/`Rejected` were used instead; KycService compares case-insensitively.
 - **A KYC or score answer whose record save fails** is still logged Success in KycService (CreditBureauService turns it into Failed). Rare (validation on Contact); revisit with LAMS-072.
 - **Manual AC-04 demo pending** (delayed bureau rule, `docs/learning/LAMS-042-kyc-service.md` §7).
+- **BRD question (LAMS-044):** §11 puts LAMS_Override_Credit_Check inside LAMS_Credit, so *every* Credit Manager has override authority and AC-05's "Credit Manager without the permission" only exists in the test (test-made permission sets). Decide whether the permission should move to its own permission set or to the Credit Head group.
+- **Override button filter is "source not Bureau"**, not "score blank": Dynamic Actions can't test a number field for blank. It also lets a manual score be corrected.
+- **LAMS_Credit had no Run Flows and no Apex class access**; both added in LAMS-044. Other user-context flows with Apex actions need the same check.
+- **LAMS-044 manual checks pending:** button visibility per user, score 250 rejected on the screen, field history row, AC-05 end-to-end demo (`docs/learning/LAMS-044-override-credit-score.md` §6).

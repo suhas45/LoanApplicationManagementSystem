@@ -337,6 +337,78 @@
         <value>LAMS settings are not set up. Ask an administrator to run the settings script.</value>
     </labels>
     <labels>
+        <fullName>LAMS_Override_Bureau_Exists</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override bureau score exists</shortDescription>
+        <value>This application already has a score from the credit bureau. A manual score is only for when the bureau could not provide one.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Error</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override error</shortDescription>
+        <value>The manual score could not be saved.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_No_Permission</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override not allowed</shortDescription>
+        <value>You do not have permission to override the credit score.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Reason</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override reason</shortDescription>
+        <value>Reason for the manual score</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Result</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override eligibility result</shortDescription>
+        <value>Eligibility result</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Saved</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override saved</shortDescription>
+        <value>Manual score saved and eligibility run again.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Score</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override score</shortDescription>
+        <value>Manual credit score (300–900)</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Score_Range</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override score range</shortDescription>
+        <value>Enter a score from 300 to 900.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Override_Title</fullName>
+        <categories>LAMS Override</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Override title</shortDescription>
+        <value>Enter a manual credit score</value>
+    </labels>
+    <labels>
         <fullName>LAMS_Portal_Maintenance</fullName>
         <categories>LAMS Portal</categories>
         <language>en_US</language>
