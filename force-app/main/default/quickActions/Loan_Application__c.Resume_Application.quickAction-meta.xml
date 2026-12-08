@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<QuickAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>LAMS-035: reopens a Draft in the New Loan Application flow (passes recordId). Shown only on Drafts (Dynamic Actions on the record pages).</description>
+    <flowDefinition>New_Loan_Application</flowDefinition>
+    <label>Resume Application</label>
+    <optionsCreateFeedItem>false</optionsCreateFeedItem>
+    <type>Flow</type>
+</QuickAction>

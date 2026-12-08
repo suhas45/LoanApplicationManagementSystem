@@ -13,7 +13,7 @@
 Tick items here; the linked file says what to build.
 
 - [x] [LAMS-034](034-emicalculator-lwc-jest-tests.md) · emiCalculator LWC + Jest tests · `M` — done 2026-12-08 (Jest 17/17, EmiCalculatorController 100%, RunLocalTests 74/74)
-- [ ] [LAMS-035](035-new-loan-application-screen-flow.md) · New Loan Application screen flow · `L`
+- [x] [LAMS-035](035-new-loan-application-screen-flow.md) · New Loan Application screen flow · `L` — done 2026-12-08 (deployed and active; RunLocalTests 74/74; UI walk-through pending owner, see the learning note)
 - [ ] [LAMS-036](036-loaneventpublisher-tests.md) · LoanEventPublisher + tests · `S`
 - [ ] [LAMS-037](037-ownerassignmentservice-tests.md) · OwnerAssignmentService + tests · `M`
 - [ ] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M`
@@ -40,3 +40,7 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **`rate` is a String flow property.** Flow screen properties have no decimal type; LAMS-035 must pass the product rate as text.
 - **Network-tab check is manual.** Jest proves no Apex call per keystroke; confirming in the browser's network tab is for the owner.
 - **Husky not activated.** `node_modules` was installed with `npm install --ignore-scripts`, so the `.husky/pre-commit` hook isn't wired up (kept minimal, no CI).
+- **LAMS-035 UI walk-through pending.** Screen flows can't be run from Apex or the CLI; the script is in `docs/learning/LAMS-035-new-loan-application-flow.md` §6.
+- **Birthdate and Mobile optional in the flow.** Dynamic record fields can't be made required in a flow; only the field definition can. Eligibility needs Birthdate (age at maturity), so consider making it required elsewhere before LAMS-040.
+- **Resume Application and Apply tab labels are literal.** Quick action and tab labels aren't translated yet (no `quickActions` / `customTabs` entries in `hi.translation`).
+- **Campaign__c on the Borrower screen** waits for LAMS-099 (spec, Campaign v2.2).

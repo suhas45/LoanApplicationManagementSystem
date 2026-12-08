@@ -1,6 +1,98 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Translations xmlns="http://soap.sforce.com/2006/04/metadata">
     <customLabels>
+        <label>वार्षिक कारोबार</label>
+        <name>LAMS_App_Annual_Turnover</name>
+    </customLabels>
+    <customLabels>
+        <label>उधारकर्ता कौन है?</label>
+        <name>LAMS_App_Borrower_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>व्यवसाय का नाम</label>
+        <name>LAMS_App_Business_Name</name>
+    </customLabels>
+    <customLabels>
+        <label>ऋण का विवरण</label>
+        <name>LAMS_App_Details_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>आवेदन सहेजा नहीं जा सका। कुछ भी सहेजा नहीं गया।</label>
+        <name>LAMS_App_Error</name>
+    </customLabels>
+    <customLabels>
+        <label>मौजूदा उधारकर्ता</label>
+        <name>LAMS_App_Existing_Borrower</name>
+    </customLabels>
+    <customLabels>
+        <label>मौजूदा EMI (अन्य ऋणदाता)</label>
+        <name>LAMS_App_Existing_EMI</name>
+    </customLabels>
+    <customLabels>
+        <label>उधारकर्ता खोजें</label>
+        <name>LAMS_App_Find_Borrower</name>
+    </customLabels>
+    <customLabels>
+        <label>मासिक आय</label>
+        <name>LAMS_App_Monthly_Income</name>
+    </customLabels>
+    <customLabels>
+        <label>नया उधारकर्ता</label>
+        <name>LAMS_App_New_Borrower</name>
+    </customLabels>
+    <customLabels>
+        <label>नए उधारकर्ता का विवरण</label>
+        <name>LAMS_App_New_Borrower_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>आप क्या करना चाहेंगे?</label>
+        <name>LAMS_App_Next_Step</name>
+    </customLabels>
+    <customLabels>
+        <label>यह आवेदन फिर से शुरू नहीं किया जा सकता। केवल वही ड्राफ़्ट फिर से शुरू हो सकता है जिस तक आपकी पहुँच है।</label>
+        <name>LAMS_App_Not_Draft</name>
+    </customLabels>
+    <customLabels>
+        <label>आवेदन संख्या</label>
+        <name>LAMS_App_Number</name>
+    </customLabels>
+    <customLabels>
+        <label>पैन</label>
+        <name>LAMS_App_PAN</name>
+    </customLabels>
+    <customLabels>
+        <label>ऋण उत्पाद चुनें</label>
+        <name>LAMS_App_Product_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>संपत्ति का मूल्य</label>
+        <name>LAMS_App_Property_Value</name>
+    </customLabels>
+    <customLabels>
+        <label>अपना आवेदन जाँचें</label>
+        <name>LAMS_App_Review_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>ड्राफ़्ट के रूप में सहेजें</label>
+        <name>LAMS_App_Save_Draft</name>
+    </customLabels>
+    <customLabels>
+        <label>आपका आवेदन ड्राफ़्ट के रूप में सहेजा गया है। आप इसे बाद में फिर से शुरू कर सकते हैं।</label>
+        <name>LAMS_App_Saved_Draft</name>
+    </customLabels>
+    <customLabels>
+        <label>अभी जमा करें</label>
+        <name>LAMS_App_Submit_Now</name>
+    </customLabels>
+    <customLabels>
+        <label>आपका आवेदन जमा हो गया है।</label>
+        <name>LAMS_App_Submitted</name>
+    </customLabels>
+    <customLabels>
+        <label>वाहन की कीमत</label>
+        <name>LAMS_App_Vehicle_Price</name>
+    </customLabels>
+    <customLabels>
         <label>ऋण राशि</label>
         <name>LAMS_EMI_Amount</name>
     </customLabels>

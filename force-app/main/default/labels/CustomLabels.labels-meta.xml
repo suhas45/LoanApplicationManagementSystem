@@ -1,6 +1,190 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>LAMS_App_Annual_Turnover</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App annual turnover</shortDescription>
+        <value>Annual turnover</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Borrower_Title</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App borrower screen title</shortDescription>
+        <value>Who is the borrower?</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Business_Name</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App business name</shortDescription>
+        <value>Business name</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Details_Title</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App loan details screen title</shortDescription>
+        <value>Loan details</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Error</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App save failed heading</shortDescription>
+        <value>The application couldn&apos;t be saved. Nothing was saved.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Existing_Borrower</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App existing borrower choice</shortDescription>
+        <value>Existing borrower</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Existing_EMI</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App existing EMIs</shortDescription>
+        <value>Existing EMIs (other lenders)</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Find_Borrower</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App borrower lookup label</shortDescription>
+        <value>Find the borrower</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Monthly_Income</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App monthly income</shortDescription>
+        <value>Monthly income</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_New_Borrower</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App new borrower choice</shortDescription>
+        <value>New borrower</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_New_Borrower_Title</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App new borrower screen title</shortDescription>
+        <value>New borrower details</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Next_Step</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App next step question</shortDescription>
+        <value>What would you like to do?</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Not_Draft</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App cannot resume</shortDescription>
+        <value>This application can&apos;t be resumed. Only a Draft that you have access to can be resumed.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Number</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App number caption</shortDescription>
+        <value>Application number</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_PAN</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App PAN</shortDescription>
+        <value>PAN</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Product_Title</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App product screen title</shortDescription>
+        <value>Choose a loan product</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Property_Value</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App property value</shortDescription>
+        <value>Property value</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Review_Title</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App review screen title</shortDescription>
+        <value>Review your application</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Save_Draft</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App save as draft choice</shortDescription>
+        <value>Save as draft</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Saved_Draft</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App saved as draft message</shortDescription>
+        <value>Your application has been saved as a draft. You can resume it later.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Submit_Now</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App submit now choice</shortDescription>
+        <value>Submit now</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Submitted</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App submitted message</shortDescription>
+        <value>Your application has been submitted.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_App_Vehicle_Price</fullName>
+        <categories>LAMS Application</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>App vehicle price</shortDescription>
+        <value>Vehicle price</value>
+    </labels>
+    <labels>
         <fullName>LAMS_EMI_Amount</fullName>
         <categories>LAMS EMI</categories>
         <language>en_US</language>

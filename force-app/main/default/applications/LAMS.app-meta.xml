@@ -75,6 +75,7 @@
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
+    <tabs>LAMS_Apply</tabs>
     <tabs>Loan_Application__c</tabs>
     <tabs>Loan__c</tabs>
     <tabs>Loan_Product__c</tabs>
