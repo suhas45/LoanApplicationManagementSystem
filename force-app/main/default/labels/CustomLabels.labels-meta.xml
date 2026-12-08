@@ -249,6 +249,78 @@
         <value>Total payable</value>
     </labels>
     <labels>
+        <fullName>LAMS_Elig_Age</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig age at maturity</shortDescription>
+        <value>Age at maturity {0} exceeds maximum {1}</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_EMI_Ratio</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig EMI to income</shortDescription>
+        <value>EMI to income {0}% above maximum {1}% ({2})</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_Hard</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig hard breach</shortDescription>
+        <value>outside tolerance</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_Income</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig minimum income</shortDescription>
+        <value>Monthly income {0} below minimum {1}</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_KYC_Rejected</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig KYC rejected</shortDescription>
+        <value>KYC rejected: the application fails whatever the other rules say</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_LTV</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig LTV</shortDescription>
+        <value>LTV {0}% above maximum {1}% ({2})</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_Missing</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig value missing</shortDescription>
+        <value>{0} is missing, so this rule cannot pass</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_Score</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig minimum score</shortDescription>
+        <value>Credit score {0} below minimum {1} ({2})</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Elig_Soft</fullName>
+        <categories>LAMS Eligibility</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Elig soft breach</shortDescription>
+        <value>within tolerance, refer</value>
+    </labels>
+    <labels>
         <fullName>LAMS_Error_Generic</fullName>
         <categories>LAMS Error</categories>
         <language>en_US</language>

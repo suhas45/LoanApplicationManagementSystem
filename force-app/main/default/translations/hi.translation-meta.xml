@@ -125,6 +125,42 @@
         <name>LAMS_EMI_Total_Payable</name>
     </customLabels>
     <customLabels>
+        <label>परिपक्वता पर आयु {0} अधिकतम {1} से अधिक है</label>
+        <name>LAMS_Elig_Age</name>
+    </customLabels>
+    <customLabels>
+        <label>EMI-से-आय अनुपात {0}% अधिकतम {1}% से अधिक है ({2})</label>
+        <name>LAMS_Elig_EMI_Ratio</name>
+    </customLabels>
+    <customLabels>
+        <label>सहनशीलता से बाहर</label>
+        <name>LAMS_Elig_Hard</name>
+    </customLabels>
+    <customLabels>
+        <label>मासिक आय {0} न्यूनतम {1} से कम है</label>
+        <name>LAMS_Elig_Income</name>
+    </customLabels>
+    <customLabels>
+        <label>KYC अस्वीकृत: अन्य नियमों के बावजूद आवेदन विफल है</label>
+        <name>LAMS_Elig_KYC_Rejected</name>
+    </customLabels>
+    <customLabels>
+        <label>LTV {0}% अधिकतम {1}% से अधिक है ({2})</label>
+        <name>LAMS_Elig_LTV</name>
+    </customLabels>
+    <customLabels>
+        <label>{0} उपलब्ध नहीं है, इसलिए यह नियम पास नहीं हो सकता</label>
+        <name>LAMS_Elig_Missing</name>
+    </customLabels>
+    <customLabels>
+        <label>क्रेडिट स्कोर {0} न्यूनतम {1} से कम है ({2})</label>
+        <name>LAMS_Elig_Score</name>
+    </customLabels>
+    <customLabels>
+        <label>सहनशीलता के भीतर, समीक्षा हेतु भेजें</label>
+        <name>LAMS_Elig_Soft</name>
+    </customLabels>
+    <customLabels>
         <label>कुछ गलत हो गया। कृपया पुनः प्रयास करें या सहायता से संपर्क करें।</label>
         <name>LAMS_Error_Generic</name>
     </customLabels>

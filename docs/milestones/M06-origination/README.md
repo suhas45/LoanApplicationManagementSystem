@@ -21,7 +21,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S` — done 2026-12-08 (5 + 5 credentials; smoke test 5/5 reached the mocks; Login-As check pending owner)
 - [x] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L` — done 2026-12-08 (13 + 1 flow tests, 94% coverage; live mock-off check pending)
 - [ ] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L`
-- [ ] [LAMS-043](043-eligibilityservice-pass-refer-fail-tests.md) · EligibilityService (Pass/Refer/Fail) + tests · `L`
+- [x] [LAMS-043](043-eligibilityservice-pass-refer-fail-tests.md) · EligibilityService (Pass/Refer/Fail) + tests · `L` — done 2026-12-08 (19 tests, 99% coverage)
 - [ ] [LAMS-044](044-override-credit-score-flow.md) · Override Credit Score flow · `S`
 
 ## Milestone exit checklist
@@ -53,3 +53,4 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **LAMS-041 live check pending:** Bureau_Mock_Mode__c off, submit for PANs ending 9, 8 and 4 (503 / 685 / 790). Uses Beeceptor requests (50 a day).
 - **Retry from IntegrationRetryBatch (LAMS-072) must use scope 1:** retry() may enqueue one KycService job, and a batch execute may enqueue only one.
 - **Manual score task subject is a translated label.** The duplicate check compares the subject in the running user's language; a Hindi-language user running the retry wouldn't see an English task as a duplicate.
+- **Formula.recalculateFormulas ignores an in-memory Borrower__r** (found in LAMS-043): cross-object parts of EMI_To_Income__c came back null until Borrower__c pointed at a saved Contact. The LAMS-043 spec's Learn note says otherwise; correct it when the spec is next revised.
