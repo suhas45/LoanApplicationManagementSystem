@@ -19,7 +19,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-038](038-application-submitted-flow.md) · Application Submitted flow · `M` — done 2026-12-08 (8/8 flow tests incl. AC-06; RunLocalTests 102/102)
 - [x] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M` — done 2026-12-08 (10/10, 99% coverage; RunLocalTests 112/112)
 - [x] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S` — done 2026-12-08 (5 + 5 credentials; smoke test 5/5 reached the mocks; Login-As check pending owner)
-- [ ] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L`
+- [x] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L` — done 2026-12-08 (13 + 1 flow tests, 94% coverage; live mock-off check pending)
 - [ ] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L`
 - [ ] [LAMS-043](043-eligibilityservice-pass-refer-fail-tests.md) · EligibilityService (Pass/Refer/Fail) + tests · `L`
 - [ ] [LAMS-044](044-override-credit-score-flow.md) · Override Credit Score flow · `S`
@@ -48,3 +48,8 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **OwnerAssignmentService now queries WITH SYSTEM_MODE** (found in LAMS-038: portal users can't see `User.UserRole`). Mention it in BRD §14 when the BRD is next revised.
 - **ApiKey values are not in source.** A new org needs the five Mock principals' ApiKey entered again (Setup → Named Credentials → External Credentials → Principals). Add to the README setup steps (LAMS-092).
 - **LAMS-040 Login-As check pending:** run the Credit_Bureau callout as Priya Sharma (Loan Officer).
+- **Integration_Setting__mdt queried WITH SYSTEM_MODE** in CreditBureauService (found in LAMS-041: a portal borrower's job gets "sObject type not supported"). KycService and later services that read the metadata from a portal-started job need the same.
+- **KycService is a stub** (0% coverage) until LAMS-042 replaces it.
+- **LAMS-041 live check pending:** Bureau_Mock_Mode__c off, submit for PANs ending 9, 8 and 4 (503 / 685 / 790). Uses Beeceptor requests (50 a day).
+- **Retry from IntegrationRetryBatch (LAMS-072) must use scope 1:** retry() may enqueue one KycService job, and a batch execute may enqueue only one.
+- **Manual score task subject is a translated label.** The duplicate check compares the subject in the running user's language; a Hindi-language user running the retry wouldn't see an English task as a duplicate.

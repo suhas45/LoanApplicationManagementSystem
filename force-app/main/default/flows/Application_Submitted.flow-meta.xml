@@ -57,6 +57,25 @@
         </inputParameters>
         <nameSegment>LoanEventPublisher</nameSegment>
     </actionCalls>
+    <actionCalls>
+        <name>Request_Credit_Score</name>
+        <label>Request Credit Score</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <actionName>CreditBureauService</actionName>
+        <actionType>apex</actionType>
+        <connector>
+            <targetReference>Publish_Event</targetReference>
+        </connector>
+        <flowTransactionModel>CurrentTransaction</flowTransactionModel>
+        <inputParameters>
+            <name>applicationIds</name>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </inputParameters>
+        <nameSegment>CreditBureauService</nameSegment>
+    </actionCalls>
     <apiVersion>68.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <assignments>
@@ -160,7 +179,7 @@
             <label>Portal or Partner API</label>
         </rules>
     </decisions>
-    <description>LAMS-038: at submission, fix the rate (BR-09), stamp the dates, give portal and partner applications to the least-loaded Loan Officer (BR-07), create the document checklist from the product (BR-16), move to Document Review and publish Application Submitted (BR-68). No eligibility here (§13.2). Elements 2, 5 and 6 have no fault connector on purpose: a fault rolls back the whole Submit instead of leaving a half-submitted record. Credit score request (LAMS-041), email (LAMS-047) and campaign (LAMS-099) are added later.</description>
+    <description>LAMS-038: at submission, fix the rate (BR-09), stamp the dates, give portal and partner applications to the least-loaded Loan Officer (BR-07), create the document checklist from the product (BR-16), move to Document Review and publish Application Submitted (BR-68). No eligibility here (§13.2). Elements 2, 5 and 6 have no fault connector on purpose: a fault rolls back the whole Submit instead of leaving a half-submitted record. Request Credit Score (LAMS-041) enqueues the bureau job, which runs after commit. Email (LAMS-047) and campaign (LAMS-099) are added later.</description>
     <environments>Default</environments>
     <formulas>
         <name>fxOwnerId</name>
@@ -242,7 +261,7 @@
         <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Publish_Event</targetReference>
+            <targetReference>Request_Credit_Score</targetReference>
         </connector>
         <inputAssignments>
             <field>Interest_Rate__c</field>

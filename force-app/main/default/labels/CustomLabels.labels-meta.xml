@@ -329,6 +329,14 @@
         <value>LAMS Settings</value>
     </labels>
     <labels>
+        <fullName>LAMS_Task_Manual_Score_Needed</fullName>
+        <categories>LAMS Task</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Task manual score needed</shortDescription>
+        <value>Credit bureau unavailable – enter a manual score</value>
+    </labels>
+    <labels>
         <fullName>LAMS_VR_Amount_Out_Of_Range</fullName>
         <categories>LAMS Validation</categories>
         <language>en_US</language>

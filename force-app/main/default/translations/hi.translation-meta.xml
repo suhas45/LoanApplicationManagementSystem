@@ -165,6 +165,10 @@
         <name>LAMS_Settings_Title</name>
     </customLabels>
     <customLabels>
+        <label>क्रेडिट ब्यूरो उपलब्ध नहीं है – मैन्युअल स्कोर दर्ज करें</label>
+        <name>LAMS_Task_Manual_Score_Needed</name>
+    </customLabels>
+    <customLabels>
         <label>राशि उत्पाद की न्यूनतम और अधिकतम सीमा के भीतर होनी चाहिए।</label>
         <name>LAMS_VR_Amount_Out_Of_Range</name>
     </customLabels>

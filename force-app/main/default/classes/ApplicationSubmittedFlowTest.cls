@@ -187,11 +187,27 @@ private class ApplicationSubmittedFlowTest {
         }
         Test.startTest();
         update submit;
+        Assert.areEqual(4, Limits.getQueueableJobs(), 'One bulk action call: 200 Ids in 4 bureau jobs (LAMS-041)');
         Test.stopTest();
 
         Assert.areEqual(200, [SELECT COUNT() FROM Loan_Application__c WHERE Status__c = 'Document Review']);
         Assert.areEqual(1000, [SELECT COUNT() FROM Application_Document__c], '200 x 5 checklist rows');
         Assert.areEqual(200, LoanEventPublisher.published.size(), 'One event per application, published together');
+    }
+
+    // ---------------------------------------------------------------- credit score (LAMS-041)
+
+    @IsTest
+    static void submit_enqueuesCreditScoreJob() {
+        Loan_Application__c a = newApp('Draft', 'Branch');
+        insert a;
+        Test.startTest();
+        update new Loan_Application__c(Id = a.Id, Status__c = 'Submitted');
+        Assert.areEqual(1, Limits.getQueueableJobs(), 'Request Credit Score enqueued one job');
+        Test.stopTest();
+        Loan_Application__c after = [SELECT Credit_Score__c, Credit_Score_Source__c FROM Loan_Application__c WHERE Id = :a.Id];
+        Assert.areEqual(790, after.Credit_Score__c, 'The job ran after commit (bureau mock mode)');
+        Assert.areEqual('Bureau', after.Credit_Score_Source__c);
     }
 
     @IsTest
