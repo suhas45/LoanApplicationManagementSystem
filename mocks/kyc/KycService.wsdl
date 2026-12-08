@@ -36,7 +36,7 @@
   </binding>
   <service name="KycService">
     <port name="KycPort" binding="tns:KycBinding">
-      <soap:address location="https://lams-kyc.free.beeceptor.com/kyc"/>
+      <soap:address location="callout:KYC_Service/kyc"/>
     </port>
   </service>
 </definitions>

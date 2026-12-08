@@ -20,7 +20,7 @@ Tick items here; the linked file says what to build.
 - [x] [LAMS-039](039-integrationlogger-integrationretryable.md) · IntegrationLogger + IntegrationRetryable interface + tests · `M` — done 2026-12-08 (10/10, 99% coverage; RunLocalTests 112/112)
 - [x] [LAMS-040](040-named-external-credentials-5-pointing-at-mocks.md) · Named + External Credentials (5) pointing at mocks · `S` — done 2026-12-08 (5 + 5 credentials; smoke test 5/5 reached the mocks; Login-As check pending owner)
 - [x] [LAMS-041](041-creditbureauservice-httpcalloutmock-tests.md) · CreditBureauService + HttpCalloutMock tests · `L` — done 2026-12-08 (13 + 1 flow tests, 94% coverage; live mock-off check pending)
-- [ ] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L`
+- [x] [LAMS-042](042-kycservice-wsdl2apex-webservicemock-tests.md) · KycService (WSDL2Apex) + WebServiceMock tests · `L` — done 2026-12-08 (13 + 1 chain tests, 96% coverage; KycSoapClient hand-written in WSDL2Apex form; manual AC-04 demo pending)
 - [x] [LAMS-043](043-eligibilityservice-pass-refer-fail-tests.md) · EligibilityService (Pass/Refer/Fail) + tests · `L` — done 2026-12-08 (19 tests, 99% coverage)
 - [ ] [LAMS-044](044-override-credit-score-flow.md) · Override Credit Score flow · `S`
 
@@ -49,8 +49,12 @@ _Bugs and ideas found during this milestone. Add them here; don't fix them in th
 - **ApiKey values are not in source.** A new org needs the five Mock principals' ApiKey entered again (Setup → Named Credentials → External Credentials → Principals). Add to the README setup steps (LAMS-092).
 - **LAMS-040 Login-As check pending:** run the Credit_Bureau callout as Priya Sharma (Loan Officer).
 - **Integration_Setting__mdt queried WITH SYSTEM_MODE** in CreditBureauService (found in LAMS-041: a portal borrower's job gets "sObject type not supported"). KycService and later services that read the metadata from a portal-started job need the same.
-- **KycService is a stub** (0% coverage) until LAMS-042 replaces it.
+- ~~**KycService is a stub** (0% coverage) until LAMS-042 replaces it.~~ Resolved in LAMS-042 (KycService also reads the metadata WITH SYSTEM_MODE).
 - **LAMS-041 live check pending:** Bureau_Mock_Mode__c off, submit for PANs ending 9, 8 and 4 (503 / 685 / 790). Uses Beeceptor requests (50 a day).
 - **Retry from IntegrationRetryBatch (LAMS-072) must use scope 1:** retry() may enqueue one KycService job, and a batch execute may enqueue only one.
 - **Manual score task subject is a translated label.** The duplicate check compares the subject in the running user's language; a Hindi-language user running the retry wouldn't see an English task as a duplicate.
 - **Formula.recalculateFormulas ignores an in-memory Borrower__r** (found in LAMS-043): cross-object parts of EMI_To_Income__c came back null until Borrower__c pointed at a saved Contact. The LAMS-043 spec's Learn note says otherwise; correct it when the spec is next revised.
+- **KycSoapClient was written by hand in WSDL2Apex form** (Generate from WSDL is Setup UI only). Regenerate it once from `mocks/kyc/KycService.wsdl` in Setup and compare. The WSDL address is now `callout:KYC_Service/kyc` instead of the Beeceptor URL.
+- **LAMS-042 spec proposed `docs/integrations/kyc/KycService.wsdl` and VERIFIED/REJECTED in capitals.** The existing LAMS-006 WSDL in `mocks/kyc/` and the mock's `Verified`/`Rejected` were used instead; KycService compares case-insensitively.
+- **A KYC or score answer whose record save fails** is still logged Success in KycService (CreditBureauService turns it into Failed). Rare (validation on Contact); revisit with LAMS-072.
+- **Manual AC-04 demo pending** (delayed bureau rule, `docs/learning/LAMS-042-kyc-service.md` §7).
