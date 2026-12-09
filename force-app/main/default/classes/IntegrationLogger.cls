@@ -82,12 +82,14 @@ public without sharing class IntegrationLogger {
         addToBuffer(existingLog);
     }
 
-    /** Writes the buffer in one DML statement (partial success: a bad row never fails the business work). */
+    /** Writes the buffer in one DML statement, in system mode (partial success: a bad row never fails the business work). */
     public static void flush() {
         if (buffer.isEmpty()) {
             return;
         }
-        List<Database.UpsertResult> results = Database.upsert(buffer, false);
+        // SYSTEM_MODE: the caller is often a Loan Officer or portal borrower without access to Integration_Log__c;
+        // a plain upsert was checked against their object access here and silently saved nothing (found 2026-12-10).
+        List<Database.UpsertResult> results = Database.upsert(buffer, false, AccessLevel.SYSTEM_MODE);
         for (Integer i = 0; i < results.size(); i++) {
             if (!results[i].isSuccess()) {
                 System.debug(LoggingLevel.ERROR, 'Integration_Log__c not saved (' + buffer[i].Integration__c + ', ' + buffer[i].Correlation_Id__c + '): ' + results[i].getErrors());

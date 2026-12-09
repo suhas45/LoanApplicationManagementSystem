@@ -90,6 +90,18 @@ private class IntegrationLoggerTest {
         Assert.isTrue(IntegrationLogger.buffer.isEmpty());
     }
 
+    @IsTest
+    static void flush_asLoanOfficer_savesRows() {
+        // Found 2026-12-10: jobs run as the submitter (here a Loan Officer, who has no access to Integration_Log__c).
+        User officer = TestDataFactory.createUser('LAMS Internal Platform User', 'LAMS_Loan_Officer_Group');
+        System.runAs(officer) {
+            Integration_Log__c log = IntegrationLogger.start('Credit_Bureau', IntegrationLogger.OUTBOUND, null);
+            IntegrationLogger.success(log, 200, '{}', '{}');
+            IntegrationLogger.flush();
+        }
+        Assert.areEqual(1, [SELECT COUNT() FROM Integration_Log__c], 'The log is saved whoever triggered the call');
+    }
+
     // ---------------------------------------------------------------- masking (NFR-06)
 
     @IsTest
