@@ -840,7 +840,7 @@
         <locationX>500</locationX>
         <locationY>1080</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Existing_Or_New</targetReference>
@@ -935,7 +935,7 @@
         <locationX>500</locationX>
         <locationY>2180</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Review_Screen</targetReference>
@@ -1225,7 +1225,7 @@
         <locationX>760</locationX>
         <locationY>1320</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Borrower_Created</targetReference>
@@ -1426,7 +1426,7 @@
         <locationX>300</locationX>
         <locationY>240</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Set_From_Choice</targetReference>
@@ -1469,7 +1469,7 @@
         <locationX>500</locationX>
         <locationY>2300</locationY>
         <allowBack>true</allowBack>
-        <allowFinish>false</allowFinish>
+        <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
         <connector>
             <targetReference>Set_Application_Fields</targetReference>
