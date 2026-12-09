@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>EmiCalculatorController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Portal borrowers: apply, upload documents, view loans and raise service requests (BR-59 to BR-61, BR-71).</description>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>

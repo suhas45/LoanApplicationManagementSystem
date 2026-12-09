@@ -75,6 +75,130 @@
         <type>Flexipage</type>
         <profile>Admin</profile>
     </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Personal</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Personal</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Home</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Home</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Auto</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Auto</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Business</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Business</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Individual_Borrower_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.Individual_Borrower</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Business_Borrower_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.Business_Borrower</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal Platform User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Personal</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Personal</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Home</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Home</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Auto</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Auto</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Application_Business</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan_Application__c</pageOrSobjectType>
+        <recordType>Loan_Application__c.Business</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Loan_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Loan__c</pageOrSobjectType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Individual_Borrower_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.Individual_Borrower</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
+    <profileActionOverrides>
+        <actionName>View</actionName>
+        <content>Business_Borrower_Record_Page</content>
+        <formFactor>Large</formFactor>
+        <pageOrSobjectType>Account</pageOrSobjectType>
+        <recordType>Account.Business_Borrower</recordType>
+        <type>Flexipage</type>
+        <profile>LAMS Internal User</profile>
+    </profileActionOverrides>
     <tabs>LAMS_Apply</tabs>
     <tabs>Loan_Application__c</tabs>
     <tabs>Loan__c</tabs>

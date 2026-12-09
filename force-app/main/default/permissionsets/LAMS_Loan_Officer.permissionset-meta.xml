@@ -4,6 +4,10 @@
         <application>LAMS</application>
         <visible>true</visible>
     </applicationVisibilities>
+    <classAccesses>
+        <apexClass>EmiCalculatorController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Loan Officer: application capture and document verification (BR-01, BR-17, BR-18, BR-70).</description>
     <externalCredentialPrincipalAccesses>
         <enabled>true</enabled>
