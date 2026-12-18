@@ -1,0 +1,17 @@
+<template>
+    <lightning-modal-header label={label}></lightning-modal-header>
+    <lightning-modal-body>
+        <p class="slds-m-bottom_small slds-text-title_bold">{documentType}</p>
+        <lightning-textarea
+            label={labels.REASON}
+            value={reason}
+            required
+            max-length="255"
+            onchange={handleChange}
+        ></lightning-textarea>
+    </lightning-modal-body>
+    <lightning-modal-footer>
+        <lightning-button data-id="cancel" label={labels.CANCEL} onclick={handleCancel}></lightning-button>
+        <lightning-button data-id="reject" class="slds-m-left_x-small" variant="destructive" label={labels.REJECT} onclick={handleReject}></lightning-button>
+    </lightning-modal-footer>
+</template>

@@ -929,6 +929,12 @@
     <flexiPageRegions>
         <itemInstances>
             <componentInstance>
+                <componentName>documentChecklist</componentName>
+                <identifier>c_documentChecklist</identifier>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
                 <componentName>emiCalculator</componentName>
                 <identifier>c_emiCalculator</identifier>
             </componentInstance>

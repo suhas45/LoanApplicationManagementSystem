@@ -185,6 +185,134 @@
         <value>Vehicle price</value>
     </labels>
     <labels>
+        <fullName>LAMS_Doc_Cancel</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc cancel</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Empty</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc empty checklist</shortDescription>
+        <value>No documents have been requested yet.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Invalid_File</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc invalid file</shortDescription>
+        <value>Only PDF, JPG or PNG files up to 10 MB are allowed. The file was removed.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Mandatory</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc mandatory badge</shortDescription>
+        <value>Mandatory</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_No_File</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc no file</shortDescription>
+        <value>No uploaded file was found for this document.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Not_Found</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc not found</shortDescription>
+        <value>Document not found, or you do not have access to it.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Reason</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc rejection reason</shortDescription>
+        <value>Reason for rejection</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Reject</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc reject button</shortDescription>
+        <value>Reject</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Reject_Title</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc reject modal title</shortDescription>
+        <value>Reject document</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Saved</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc saved toast</shortDescription>
+        <value>Document updated.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Staff_Only</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc staff only</shortDescription>
+        <value>Only staff can verify or reject documents.</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Title</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc checklist title</shortDescription>
+        <value>Document Checklist</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Upload</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc upload</shortDescription>
+        <value>Upload</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Verified_By</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc verified by</shortDescription>
+        <value>Verified by</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Verify</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc verify button</shortDescription>
+        <value>Verify</value>
+    </labels>
+    <labels>
+        <fullName>LAMS_Doc_Wrong_Status</fullName>
+        <categories>LAMS Documents</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Doc wrong status</shortDescription>
+        <value>This document cannot be changed in its current status. Refresh and try again.</value>
+    </labels>
+    <labels>
         <fullName>LAMS_EMI_Amount</fullName>
         <categories>LAMS EMI</categories>
         <language>en_US</language>

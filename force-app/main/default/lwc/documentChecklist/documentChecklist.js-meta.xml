@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>68.0</apiVersion>
+    <description>LAMS-045: document checklist with upload, verify and reject (BR-16 – BR-18). Record page and portal.</description>
+    <isExposed>true</isExposed>
+    <masterLabel>Document Checklist</masterLabel>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <objects>
+                <object>Loan_Application__c</object>
+            </objects>
+            <property name="readOnly" type="Boolean" label="Read only" description="Hide upload, verify and reject." default="false" />
+        </targetConfig>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="recordId" type="String" label="Record Id" default="{!recordId}" />
+            <property name="readOnly" type="Boolean" label="Read only" default="false" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

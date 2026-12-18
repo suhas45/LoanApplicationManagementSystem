@@ -1,0 +1,83 @@
+<template>
+    <lightning-card title={labels.TITLE} icon-name="standard:document">
+        <div class="slds-p-horizontal_small">
+            <template lwc:if={busy}>
+                <lightning-spinner alternative-text={labels.TITLE} size="small"></lightning-spinner>
+            </template>
+            <template lwc:if={error}>
+                <p data-id="error" class="slds-text-color_error">{error}</p>
+            </template>
+            <template lwc:if={isEmpty}>
+                <p data-id="empty" class="slds-text-color_weak">{labels.EMPTY}</p>
+            </template>
+            <ul class="slds-has-dividers_bottom-space">
+                <template for:each={rows} for:item="row">
+                    <li key={row.id} data-row={row.id} class="slds-item">
+                        <div class="slds-grid slds-grid_vertical-align-center slds-wrap slds-gutters_xx-small">
+                            <div class="slds-col slds-grow">
+                                <span class="slds-text-title_bold">{row.label}</span>
+                                <template lwc:if={row.mandatory}>
+                                    <lightning-badge data-id="mandatory" label={labels.MANDATORY} class="slds-m-left_x-small"></lightning-badge>
+                                </template>
+                            </div>
+                            <div class="slds-col slds-no-flex">
+                                <lightning-badge data-id="status" label={row.statusLabel} class={row.badgeClass}></lightning-badge>
+                            </div>
+                        </div>
+                        <template lwc:if={row.contentDocumentId}>
+                            <lightning-button
+                                data-id="file"
+                                data-file-id={row.contentDocumentId}
+                                variant="base"
+                                icon-name="utility:file"
+                                label={row.fileTitle}
+                                onclick={handlePreview}
+                            ></lightning-button>
+                        </template>
+                        <template lwc:if={row.showReason}>
+                            <p data-id="reason" class="slds-text-color_error slds-text-body_small">{labels.REASON}: {row.rejectionReason}</p>
+                        </template>
+                        <template lwc:if={row.showVerifier}>
+                            <p class="slds-text-color_weak slds-text-body_small">
+                                {labels.VERIFIED_BY} {row.verifiedBy},
+                                <lightning-formatted-date-time value={row.verifiedDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                            </p>
+                        </template>
+                        <template lwc:if={row.showUpload}>
+                            <lightning-file-upload
+                                data-id={row.id}
+                                label={labels.UPLOAD}
+                                name="document"
+                                accept={accept}
+                                record-id={row.id}
+                                onuploadfinished={handleUploadFinished}
+                            ></lightning-file-upload>
+                        </template>
+                        <template lwc:if={row.showActions}>
+                            <lightning-button-group class="slds-m-top_x-small">
+                                <lightning-button
+                                    data-id={row.id}
+                                    data-action="verify"
+                                    label={labels.VERIFY}
+                                    title={row.verifyAlt}
+                                    variant="success"
+                                    disabled={busy}
+                                    onclick={handleVerify}
+                                ></lightning-button>
+                                <lightning-button
+                                    data-id={row.id}
+                                    data-action="reject"
+                                    label={labels.REJECT}
+                                    title={row.rejectAlt}
+                                    variant="destructive-text"
+                                    disabled={busy}
+                                    onclick={handleReject}
+                                ></lightning-button>
+                            </lightning-button-group>
+                        </template>
+                    </li>
+                </template>
+            </ul>
+        </div>
+    </lightning-card>
+</template>

@@ -93,6 +93,70 @@
         <name>LAMS_App_Vehicle_Price</name>
     </customLabels>
     <customLabels>
+        <label>रद्द करें</label>
+        <name>LAMS_Doc_Cancel</name>
+    </customLabels>
+    <customLabels>
+        <label>अभी तक कोई दस्तावेज़ नहीं माँगा गया है।</label>
+        <name>LAMS_Doc_Empty</name>
+    </customLabels>
+    <customLabels>
+        <label>केवल 10 MB तक की PDF, JPG या PNG फ़ाइलें मान्य हैं। फ़ाइल हटा दी गई।</label>
+        <name>LAMS_Doc_Invalid_File</name>
+    </customLabels>
+    <customLabels>
+        <label>अनिवार्य</label>
+        <name>LAMS_Doc_Mandatory</name>
+    </customLabels>
+    <customLabels>
+        <label>इस दस्तावेज़ के लिए कोई अपलोड की गई फ़ाइल नहीं मिली।</label>
+        <name>LAMS_Doc_No_File</name>
+    </customLabels>
+    <customLabels>
+        <label>दस्तावेज़ नहीं मिला, या आपके पास उसकी पहुँच नहीं है।</label>
+        <name>LAMS_Doc_Not_Found</name>
+    </customLabels>
+    <customLabels>
+        <label>अस्वीकृति का कारण</label>
+        <name>LAMS_Doc_Reason</name>
+    </customLabels>
+    <customLabels>
+        <label>अस्वीकार करें</label>
+        <name>LAMS_Doc_Reject</name>
+    </customLabels>
+    <customLabels>
+        <label>दस्तावेज़ अस्वीकार करें</label>
+        <name>LAMS_Doc_Reject_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>दस्तावेज़ अपडेट किया गया।</label>
+        <name>LAMS_Doc_Saved</name>
+    </customLabels>
+    <customLabels>
+        <label>केवल स्टाफ़ दस्तावेज़ सत्यापित या अस्वीकार कर सकता है।</label>
+        <name>LAMS_Doc_Staff_Only</name>
+    </customLabels>
+    <customLabels>
+        <label>दस्तावेज़ चेकलिस्ट</label>
+        <name>LAMS_Doc_Title</name>
+    </customLabels>
+    <customLabels>
+        <label>अपलोड करें</label>
+        <name>LAMS_Doc_Upload</name>
+    </customLabels>
+    <customLabels>
+        <label>सत्यापनकर्ता</label>
+        <name>LAMS_Doc_Verified_By</name>
+    </customLabels>
+    <customLabels>
+        <label>सत्यापित करें</label>
+        <name>LAMS_Doc_Verify</name>
+    </customLabels>
+    <customLabels>
+        <label>इस स्थिति में यह दस्तावेज़ बदला नहीं जा सकता। रीफ़्रेश करके फिर प्रयास करें।</label>
+        <name>LAMS_Doc_Wrong_Status</name>
+    </customLabels>
+    <customLabels>
         <label>ऋण राशि</label>
         <name>LAMS_EMI_Amount</name>
     </customLabels>
